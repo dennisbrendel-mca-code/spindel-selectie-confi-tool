@@ -4,6 +4,7 @@
   Bij elke update: versie +0.1 en de datum (dd-mm-jjjj), bovenaan toevoegen,
   en dezelfde versie en datum in de kopbalk zetten (id="toolVersie").
 
+  1.69  24-11-2026  Kunststof trapeziummoer: correctiefactoren f_i (belastingsaart), f_t (nieuwe vraag omgevingstemperatuur) en f_c (aan-uitbedrijf uit het bewegingsprofiel) op de glijsnelheid; inschakelduur vast hoogstens 10 % (geen PV-route); levensduurindicatie in bewegingsuren en km slag
   1.68  19-11-2026  Kunststof trapeziummoer: toelaatbare vlaktedruk volgt de p–glijsnelheid-kromme (7 N/mm² bij 0,1 m/s tot 0,2 N/mm² bij 3,3 m/s), was 1 N/mm² tot 0,6 m/s
   1.67  19-11-2026  Leverprogramma RVS 316 (1.4401) trapeziumspindels: E = RVS 316 bij elke maat behalve Tr 48×8, links en rechts; D = RVS 304 volgens de catalogustabel
   1.66  19-11-2026  FB-017: lagerconfiguratie los – los vervalt als keuze in de wizard en de configurator
@@ -504,7 +505,7 @@ code.bestelcode {
     <div class="logo">MCA <span class="accent">linear</span> motion <span class="dim">robotics</span></div>
     <div class="scheiding"></div>
     <div class="titel" id="schermTitel">Spindel voorselectie</div>
-    <div class="versie" id="toolVersie">v1.68 · 19-11-2026</div>
+    <div class="versie" id="toolVersie">v1.69 · 24-11-2026</div>
   </div>
   <div class="topbar-rechts">
   <div class="acties">
@@ -2429,6 +2430,11 @@ var ConfiguratorLogica = (function () {
     { naam: 'belastingsaart',   label: 'Belastingsaart', zichtbaar: ALLEEN_TRAP,
       opties: ['gecontroleerd', 'hard', 'variabel', 'schokken', 'weetniet'] },
     { naam: 'smering',          label: 'Smering',        zichtbaar: KOGEL_OF_TRAP, opties: ['gesmeerd', 'droog'] },
+    // v1.69: omgevingstemperatuur, voor de f_t van een kunststof moer (brons
+    // rekent er niet mee). Dezelfde waarden als Rekenkern.OMGEVINGSTEMPERATUREN;
+    // hier letterlijk, om dezelfde laadvolgorde-reden als bij lagering.
+    { naam: 'omgevingstemperatuur', label: 'Omgevingstemperatuur (kunststof moer)', zichtbaar: ALLEEN_TRAP,
+      opties: ['tot25', 'tot40', 'tot60', 'tot82', 'buiten', 'weetniet'] },
     // Spec 2026-10-05-levensduur-statisch-ontwerp §2.1/§5 (v1.20): vereiste
     // bedrijfsuren uit vier velden (uur/dag × dag/week × week/jaar × jaar,
     // minimaal 10.000 u) en de statische veiligheid, alleen bij kogelomloop.
@@ -2819,7 +2825,9 @@ var ConfiguratorLogica = (function () {
       var lm = Catalogus.trapeziumMoerlengte(cfg.moertype, cfg.d, cfg.P);
       if (lm === null) throw new Error('deze maat is nog niet doorgerekend: moerlengte ontbreekt in de catalogus');
       var druk = Rekenkern.trapeziumDrukToets(belasting.krachtN, n, geometrie.d2, cfg.P, gangen, lm,
-        belasting.moermateriaal, belasting.belastingsaart);
+        belasting.moermateriaal, belasting.belastingsaart,
+        { omgevingstemperatuur: belasting.omgevingstemperatuur,
+          profiel: Rekenkern.profielSamenvatting(belasting.profiel) });
 
       // Het koppel met de wrijving van de moer uit de tabel van MCA (droog of
       // gesmeerd; RVS-moer = staal), de zelfremklasse hierboven blijft bij de
@@ -2856,6 +2864,15 @@ var ConfiguratorLogica = (function () {
         fi: druk.fi,
         pvWaarde: druk.pvWaarde,
         edMax: druk.edMax,
+        // v1.69: kunststof moer — correctiefactoren en levensduurindicatie
+        // (undefined bij brons).
+        ft: druk.ft,
+        fc: druk.fc,
+        fCorrectie: druk.fCorrectie,
+        vgGecorrigeerd: druk.vgGecorrigeerd,
+        omgevingstemperatuur: druk.omgevingstemperatuur,
+        kunststofLevensduurUren: druk.kunststofLevensduurUren,
+        kunststofLevensduurKm: druk.kunststofLevensduurKm,
         // v1.52: met een bewegingsprofiel de werkelijke inschakelduur als toets.
         profiel: Rekenkern.profielSamenvatting(belasting.profiel),
         edWerkelijk: Rekenkern.profielSamenvatting(belasting.profiel)
@@ -3578,6 +3595,80 @@ var Rekenkern = (function () {
     return BELASTINGSAART_FI[keuze] === undefined ? BELASTINGSAART_FI.weetniet : BELASTINGSAART_FI[keuze];
   }
 
+  // ── v1.69 (opdrachtgever 24-11-2026): correctiefactoren kunststof moer ──
+  // Trapeziumcatalogus p.65–66: (p·Vst)_toel = (p·Vst)_max(p) · f_i · f_t · f_c.
+  // Bij een dalende p–Vst-kromme is dat precies: p ≤ p_max(Vst / (f_i·f_t·f_c)),
+  // dus de factoren schuiven de kromme langs de snelheidsas; p_max zelf wordt
+  // niet vermenigvuldigd (Onderzoek/2026-11-24-kunststofmoeren-vervolgbesluiten.md §1).
+  // f_i: dezelfde waarden als BELASTINGSAART_FI (binnen de banden van tabel 2).
+  // f_t: grafiek 4, omgevingstemperatuur, per band de waarde aan de warme kant
+  // (tot 25 °C = testconditie 23 °C). Buiten 0–82 °C en "weet ik niet": de
+  // zwaarste band, met een melding dat MCA beoordeelt.
+  var OMGEVINGSTEMPERATUUR_FT = { tot25: 1.0, tot40: 0.87, tot60: 0.72, tot82: 0.55, buiten: 0.55, weetniet: 0.55 };
+  var OMGEVINGSTEMPERATUREN = ['tot25', 'tot40', 'tot60', 'tot82', 'buiten', 'weetniet'];
+  function temperatuurFactor(keuze) {
+    if (keuze === undefined || keuze === null || keuze === '') return OMGEVINGSTEMPERATUUR_FT.tot25;
+    if (OMGEVINGSTEMPERATUUR_FT[keuze] === undefined) {
+      throw new Error('omgevingstemperatuur moet één van deze zijn: ' + OMGEVINGSTEMPERATUREN.join(', ') +
+        '; kreeg ' + keuze);
+    }
+    return OMGEVINGSTEMPERATUUR_FT[keuze];
+  }
+  // f_c: grafiek 5, aan-uitbedrijf. Per curve (pauze = 1×, 2×, 3×, 4× de
+  // bewegingstijd) f_c bij de bewegingstijden hieronder, afgelezen op 400 dpi
+  // en naar beneden afgerond (controle: 20 s bij 3× = 3,7, zoals p.66).
+  // Tussen de punten lineair in log(t); boven 9 min 1. De verhouding wordt naar
+  // beneden afgerond op een hele curve, en is begrensd op 4×; onder 1× geldt 1.
+  var FC_TIJDEN_S = [1, 2, 4, 10, 20, 30, 60, 120, 300, 540];
+  var FC_CURVEN = {
+    1: [3.0, 2.8, 2.5, 2.1, 1.7, 1.5, 1.3, 1.1, 1, 1],
+    2: [5.4, 4.9, 4.2, 3.3, 2.5, 2.1, 1.6, 1.1, 1, 1],
+    3: [7.6, 6.9, 5.9, 4.6, 3.7, 3.0, 2.4, 1.6, 1.1, 1],
+    4: [9.5, 9.1, 8.3, 6.8, 5.0, 4.2, 2.9, 1.9, 1.3, 1]
+  };
+  function aanUitFactor(bewegingS, pauzeS) {
+    if (!(bewegingS > 0) || !(pauzeS > 0)) return 1;
+    var curve = Math.min(4, Math.floor(pauzeS / bewegingS + 1e-9));
+    if (curve < 1) return 1;
+    var rij = FC_CURVEN[curve];
+    var t = FC_TIJDEN_S;
+    if (bewegingS <= t[0]) return rij[0];
+    if (bewegingS >= t[t.length - 1]) return 1;
+    for (var i = 0; i < t.length - 1; i++) {
+      if (bewegingS < t[i + 1]) {
+        var x = (Math.log(bewegingS) - Math.log(t[i])) / (Math.log(t[i + 1]) - Math.log(t[i]));
+        return Math.floor((rij[i] + x * (rij[i + 1] - rij[i])) * 10 + 1e-9) / 10;
+      }
+    }
+    return 1;
+  }
+  // De drie factoren voor een kunststof moer. Het profiel (profielSamenvatting)
+  // geeft de bewegingstijd en de pauze per cyclus; de totale bewegingstijd per
+  // cyclus is langer dan één losse beweging, dus de voorzichtige kant. Zonder
+  // profiel f_c = 1 (continu bedrijf, zoals de kromme). Brons: alle drie 1 hier
+  // (f_i werkt bij brons op de PV-waarde, zoals het rekenprogramma van MCA).
+  function kunststofCorrectie(moermateriaal, belastingsaart, omgevingstemperatuur, profiel) {
+    if (moermateriaal !== 'kunststof') return { fi: 1, ft: 1, fc: 1, f: 1 };
+    var fi = belastingsaartFactor(belastingsaart);
+    var ft = temperatuurFactor(omgevingstemperatuur);
+    var fc = profiel ? aanUitFactor(profiel.bewegingS, profiel.cyclusS - profiel.bewegingS) : 1;
+    return { fi: fi, ft: ft, fc: fc, f: fi * ft * fc };
+  }
+
+  // Levensduur van een kunststof moer (trapeziumcatalogus p.67, vergelijking
+  // (8)): t = m · f_c / (p · Vst · k), t in bewegingsuren, p in N/mm², Vst in
+  // m/min, k de slijtageconstante van de zelfsmerende moer (2,5·10⁻⁵
+  // mm³·min/(N·m·h)), m de toegestane toename van de axiale speling (0,1 mm,
+  // de waarde uit het rekenvoorbeeld). Alleen een indicatie: geldig bij
+  // 20–25 °C en 30–70 % relatieve vochtigheid.
+  var KUNSTSTOF_SLIJTAGE_K = 2.5e-5;
+  var KUNSTSTOF_SPELING_M = 0.1;
+  function levensduurKunststofmoer(p, vg, fc) {
+    positiefGetal(p, 'p');
+    positiefGetal(vg, 'vg');
+    return KUNSTSTOF_SPELING_M * (fc > 0 ? fc : 1) / (p * vg * 60 * KUNSTSTOF_SLIJTAGE_K);
+  }
+
   // PV-waarde (N/mm² · m/min) = p · v_g · 60 / f_i (MCAlc: 2,407 × 1,602 × 60 / 0,75 = 308,6).
   function pvWaarde(p, vg, fi) {
     positiefGetal(p, 'p');
@@ -3633,14 +3724,24 @@ var Rekenkern = (function () {
   // controleer() en Advies.kies(): p = F·P/(Lm·π·d2·H1·gangen) met de echte
   // moerlengte uit de catalogus, getoetst tegen p_max bij de glijsnelheid;
   // veiligheid s_p = p_max / p; PV-waarde en toelaatbare inschakelduur.
-  function trapeziumDrukToets(F, n, d2, P, gangen, Lm, moermateriaal, belastingsaart) {
+  // v1.69: extra (optioneel) = { omgevingstemperatuur, profiel } voor de
+  // correctiefactoren van een kunststof moer (kunststofCorrectie). Bij
+  // kunststof wordt de vlaktedruk getoetst bij de gecorrigeerde glijsnelheid
+  // vg / (f_i·f_t·f_c), en is de inschakelduur vast hoogstens 10 %: de PV-route
+  // (drempels uit de bronsgrafiek) zou f_i een tweede keer tellen. Brons
+  // ongewijzigd.
+  function trapeziumDrukToets(F, n, d2, P, gangen, Lm, moermateriaal, belastingsaart, extra) {
+    extra = extra || {};
     var vg = glijsnelheid(n, d2);
     var p = vlaktedruk(F, P, Lm, d2, gangen);
-    var grens = toelaatbareVlaktedruk(vg, moermateriaal);
+    var corr = kunststofCorrectie(moermateriaal, belastingsaart, extra.omgevingstemperatuur, extra.profiel);
+    var vgToets = vg / corr.f;
+    var grens = toelaatbareVlaktedruk(vgToets, moermateriaal);
     var fi = belastingsaartFactor(belastingsaart);
     var pv = pvWaarde(p, vg, fi);
     var ed = inschakelduurUitPV(pv, moermateriaal);
-    return {
+    var kunststof = moermateriaal === 'kunststof';
+    var uit = {
       glijsnelheid: vg,
       vgTabel: grens.vgTabel,
       moerlengte: Lm,
@@ -3648,13 +3749,71 @@ var Rekenkern = (function () {
       pMax: grens.pMax,
       vlaktedrukOk: p <= grens.pMax,
       veiligheidVlaktedruk: grens.pMax / p,
-      // De hoogste glijsnelheid die bij deze druk nog mag (zie maxGlijsnelheid).
-      vgMax: maxGlijsnelheid(p, moermateriaal),
+      // De hoogste glijsnelheid die bij deze druk nog mag (zie maxGlijsnelheid),
+      // bij kunststof terug naar de werkelijke glijsnelheid (× f_i·f_t·f_c).
+      vgMax: maxGlijsnelheid(p, moermateriaal) * corr.f,
       fi: fi,
       pvWaarde: pv,
-      edMax: ed.edMax,
-      edSmering: ed.smering
+      edMax: kunststof ? ED_MAX_KUNSTSTOF : ed.edMax,
+      // Kunststof: geen smeeradvies uit de PV-tabel (die hoort bij brons);
+      // trapeziumcatalogus p.53: af en toe vet of olie, geen MoS₂ of grafiet.
+      edSmering: kunststof ? 'af en toe smeren met vet of olie (geen MoS₂- of grafietsmeermiddel)' : ed.smering
     };
+    if (kunststof) {
+      uit.ft = corr.ft;
+      uit.fc = corr.fc;
+      uit.fCorrectie = corr.f;
+      uit.vgGecorrigeerd = vgToets;
+      uit.omgevingstemperatuur = extra.omgevingstemperatuur || 'tot25';
+      // Levensduur alleen als indicatie, en alleen waar de formule geldt
+      // (kamertemperatuur). Bewegingsuren en de afgelegde slag in km.
+      if (uit.omgevingstemperatuur === 'tot25' && uit.vlaktedrukOk) {
+        uit.kunststofLevensduurUren = levensduurKunststofmoer(p, vg, corr.fc);
+        uit.kunststofLevensduurKm = uit.kunststofLevensduurUren * 3600 * (n * P / 60) / 1e6;
+      }
+    }
+    return uit;
+  }
+
+  // v1.69: de tekst bij de levensduurindicatie van een kunststof moer.
+  function levensduurKunststofTekst(uren, km) {
+    if (typeof uren !== 'number' || !Number.isFinite(uren)) return null;
+    var afgerond = uren >= 100 ? Math.round(uren / 10) * 10 : Math.round(uren);
+    return 'Indicatie levensduur van de kunststof moer: circa ' + nlDuizendKern(afgerond) + ' bewegingsuren' +
+      (typeof km === 'number' && Number.isFinite(km) ? ' (ongeveer ' + nlDuizendKern(Math.round(km)) + ' km slag)' : '') +
+      ', tot de axiale speling 0,1 mm is toegenomen. Een kunststof moer is een slijtdeel; dit is een ' +
+      'schatting bij kamertemperatuur en normale luchtvochtigheid.';
+  }
+  // v1.69: de regel met de correctiefactoren onder de vlaktedruk, en de
+  // uitleg achter de inschakelduur; null/PV-tekst bij brons. r: uitkomst van
+  // trapeziumDrukToets of controleer().
+  function kommaKern(x, dec) { return x.toFixed(dec).replace('.', ','); }
+  function correctieKunststofTekst(r) {
+    if (!r || typeof r.fCorrectie !== 'number') return null;
+    return 'Kunststof moer: f_i ' + kommaKern(r.fi, 2) + ' · f_t ' + kommaKern(r.ft, 2) + ' · f_c ' +
+      kommaKern(r.fc, 1) + ' = ' + kommaKern(r.fCorrectie, 2) + '; de vlaktedruk is getoetst bij ' +
+      kommaKern(r.vgGecorrigeerd, 2) + ' m/s (glijsnelheid gedeeld door ' + kommaKern(r.fCorrectie, 2) + ')';
+  }
+  function inschakelduurDetail(r, fmt) {
+    if (r && typeof r.fCorrectie === 'number') return 'kunststof moer, vaste grens';
+    return 'PV-waarde ' + fmt(r.pvWaarde, 0) + ' N/mm²·m/min, f_i ' + fmt(r.fi, 2);
+  }
+  function nlDuizendKern(x) {
+    return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  // v1.69: melding als de omgevingstemperatuur onbekend is of buiten 0–82 °C
+  // ligt. De tool rekent dan met de zwaarste band (f_t 0,55).
+  function temperatuurKunststofMelding(keuze) {
+    if (keuze === 'buiten') {
+      return 'Een kunststof moer buiten 0–82 °C beoordeelt MCA. De tool rekent voorlopig met de ' +
+        'temperatuurfactor van 60–82 °C (f_t 0,55).';
+    }
+    if (keuze === 'weetniet') {
+      return 'De omgevingstemperatuur is onbekend. De tool rekent met de temperatuurfactor van ' +
+        '60–82 °C (f_t 0,55); MCA stemt de juiste waarde met u af.';
+    }
+    return null;
   }
 
   // Besluit opdrachtgever 09-10-2026: zonder smering geeft de tool geen
@@ -4095,6 +4254,17 @@ var Rekenkern = (function () {
     zelfsmerend: zelfsmerend,
     smeringOntbreekt: smeringOntbreekt,
     trapeziumDrukToets: trapeziumDrukToets,
+    // v1.69: correctiefactoren en levensduur kunststof moer.
+    OMGEVINGSTEMPERATUUR_FT: OMGEVINGSTEMPERATUUR_FT,
+    OMGEVINGSTEMPERATUREN: OMGEVINGSTEMPERATUREN,
+    temperatuurFactor: temperatuurFactor,
+    aanUitFactor: aanUitFactor,
+    kunststofCorrectie: kunststofCorrectie,
+    levensduurKunststofmoer: levensduurKunststofmoer,
+    levensduurKunststofTekst: levensduurKunststofTekst,
+    temperatuurKunststofMelding: temperatuurKunststofMelding,
+    correctieKunststofTekst: correctieKunststofTekst,
+    inschakelduurDetail: inschakelduurDetail,
     bewegingsprofiel: bewegingsprofiel
   };
 })();
@@ -4330,6 +4500,8 @@ var Advies = (function () {
     Rekenkern.statischeVeiligheid(invoer.fs);
     Rekenkern.eigenFw(invoer.fwEigen);
     valideerOptioneel(invoer.motor, 'motor', ['servo', 'stappen', 'onbekend']);
+    // v1.69: omgevingstemperatuur voor de f_t van een kunststof moer.
+    valideerOptioneel(invoer.omgevingstemperatuur, 'omgevingstemperatuur', Rekenkern.OMGEVINGSTEMPERATUREN);
     if (invoer.type === 'draadspindel') {
       valideerOptioneel(invoer.spelingsvrij, 'spelingsvrij', ['ja', 'nee', 'weetniet']);
       valideerOptioneel(invoer.coating, 'coating', ['T', 'U']);
@@ -4370,8 +4542,11 @@ var Advies = (function () {
       if (lm === null) return;
       var L = vrijeLengteVoor(invoer, lm);
       if (Rekenkern.knik(m.d3, L, invoer.lagering).FkMax < invoer.krachtN) return;
+      // v1.69: bij kunststof terug naar de werkelijke glijsnelheid (× f_i·f_t·f_c).
       var vgMax = Rekenkern.maxGlijsnelheid(
-        Rekenkern.vlaktedruk(invoer.krachtN, m.P, lm, m.d2, m.gangen || 1), invoer.moermateriaal);
+        Rekenkern.vlaktedruk(invoer.krachtN, m.P, lm, m.d2, m.gangen || 1), invoer.moermateriaal) *
+        Rekenkern.kunststofCorrectie(invoer.moermateriaal, invoer.belastingsaart, invoer.omgevingstemperatuur,
+          Rekenkern.profielSamenvatting(invoer.profiel)).f;
       if (vgMax <= 0) return;
       var nCrMax = Rekenkern.kritischToerentalTrapezium(m.d3, L, invoer.lagering).nCrMax;
       var vMax = Math.min((vgMax * 1000 * m.P) / (m.d2 * Math.PI), (nCrMax * m.P) / 60);
@@ -4700,7 +4875,9 @@ var Advies = (function () {
         var lmT = Catalogus.trapeziumMoerlengte('BFM', m.d, m.P);
         if (lmT === null) continue;
         var drukT = Rekenkern.trapeziumDrukToets(invoer.krachtN, n, m.d2, m.P, m.gangen || 1, lmT,
-          invoer.moermateriaal, invoer.belastingsaart);
+          invoer.moermateriaal, invoer.belastingsaart,
+          { omgevingstemperatuur: invoer.omgevingstemperatuur,
+            profiel: Rekenkern.profielSamenvatting(invoer.profiel) });
         Object.assign(uitkomst, drukT);
         uitkomst.zelfremming = Rekenkern.zelfremklasse(m.phi, invoer.moermateriaal);
         uitkomst.cDynBFM = m.cDynBFM;
@@ -4839,6 +5016,14 @@ var Advies = (function () {
     // v1.53: let-op boven 1,5 m/s glijsnelheid.
     if (invoer.type === 'trapezium' && Rekenkern.glijsnelheidMelding(berekend.glijsnelheid)) {
       waarschuwingen.push({ ernst: 'let-op', tekst: Rekenkern.glijsnelheidMelding(berekend.glijsnelheid) });
+    }
+
+    // v1.69: kunststof moer — temperatuurmelding en de levensduurindicatie.
+    if (invoer.type === 'trapezium' && invoer.moermateriaal === 'kunststof') {
+      var tempMelding = Rekenkern.temperatuurKunststofMelding(invoer.omgevingstemperatuur);
+      if (tempMelding) waarschuwingen.push({ ernst: 'let-op', tekst: tempMelding });
+      var levensduurTekstK = Rekenkern.levensduurKunststofTekst(berekend.kunststofLevensduurUren, berekend.kunststofLevensduurKm);
+      if (levensduurTekstK) waarschuwingen.push({ ernst: 'info', tekst: levensduurTekstK });
     }
 
     // Spec 2026-10-09-trapezium-mcalc §2.3 (v1.35, vervangt de vaste melding
@@ -6065,13 +6250,17 @@ var WizardLogica = (function () {
       // is geen toets maar een gegeven: ok null → zonder ✓/✗.
       { label: 'Vlaktedruk',
         tekst: 'Vlaktedruk moer (' + nlGetal(c.moerlengte, 0) + ' mm): ' + nlGetal(c.vlaktedruk, 2) +
-          ' N/mm² (toelaatbaar bij ' + nlGetal(c.vgTabel, 1) + ' m/s: ' + nlGetal(c.pMax, 1) + ' N/mm²)',
-        ok: !!c.vlaktedrukOk },
+          ' N/mm² (toelaatbaar bij ' + nlGetal(c.vgTabel, 1) + ' m/s' +
+          (typeof c.fCorrectie === 'number' ? ' gecorrigeerd' : '') + ': ' + nlGetal(c.pMax, 1) + ' N/mm²)',
+        ok: !!c.vlaktedrukOk }
+    ].concat(Rekenkern.correctieKunststofTekst(c) ? [{ label: 'Correctie kunststof moer',
+      // v1.69: f_i · f_t · f_c bij een kunststof moer.
+      tekst: Rekenkern.correctieKunststofTekst(c), ok: null }] : []).concat([
       { label: 'Toelaatbare inschakelduur',
         tekst: 'Toelaatbare inschakelduur: ' + c.edMax + ' % (max. ' + Rekenkern.edPer10Min(c.edMax) + '; ' +
           c.edSmering + ')', ok: null }
     ].concat(typeof c.edWerkelijk === 'number' ? [{ label: 'Inschakelduur bewegingsprofiel',
-      tekst: 'Inschakelduur volgens het bewegingsprofiel: ' + nlGetal(c.edWerkelijk, 0) + ' %', ok: !!c.edOk }] : []);
+      tekst: 'Inschakelduur volgens het bewegingsprofiel: ' + nlGetal(c.edWerkelijk, 0) + ' %', ok: !!c.edOk }] : []));
   }
 
   function passendeTypen(antwoorden) {
@@ -6493,7 +6682,7 @@ var WizardLogica = (function () {
           optie('kunststof', 'Kunststof',
             'Stil en zonder smering; voor lichte tot matige belasting en korte bewegingen met pauzes ' +
             '(inschakelduur hoogstens 10 %). Lagere toelaatbare vlaktedruk: circa 7 N/mm² bij 0,1 m/s, ' +
-            'dalend tot circa 1 N/mm² bij 0,6 m/s')
+            'dalend tot circa 1 N/mm² bij 0,6 m/s; lager bij schokken of warmte')
         ]
       }));
     }
@@ -6508,6 +6697,23 @@ var WizardLogica = (function () {
         optie('weetniet', 'Weet ik niet', 'Laat MCA adviseren')
       ]
     }));
+    // v1.69: bij een kunststof moer de omgevingstemperatuur fijner, voor de
+    // temperatuurfactor f_t (trapeziumcatalogus grafiek 4).
+    if (tak === 'trapezium') {
+      vragen.push(vraag({
+        sleutel: 'omgevingstemperatuur',
+        tekst: 'Omgevingstemperatuur bij de kunststof moer',
+        hint: 'Een kunststof moer wordt zachter als het warmer is en mag dan minder belast worden.',
+        zichtbaar: function (a) { return a.moermateriaal === 'kunststof' && a.temperatuur === 'normaal'; },
+        opties: [
+          optie('tot25', 'Tot 25 °C', 'Kamertemperatuur'),
+          optie('tot40', '25–40 °C', null),
+          optie('tot60', '40–60 °C', null),
+          optie('tot82', '60–82 °C', null),
+          optie('weetniet', 'Weet ik niet', 'De tool rekent met 60–82 °C')
+        ]
+      }));
+    }
     return {
       nummer: 3,
       titel: 'Omgeving',
@@ -7375,8 +7581,19 @@ var WizardLogica = (function () {
       // andere takken negeren ze.
       spelingsvrij: a.spelingsvrij,
       coating: a.coating === 'ongecoat' ? 'U' : 'T',
-      temperatuur: a.temperatuur
+      temperatuur: a.temperatuur,
+      // v1.69: de omgevingstemperatuur voor de f_t van een kunststof moer.
+      omgevingstemperatuur: omgevingstemperatuurUit(a)
     }, profielInvoer(a));
+  }
+
+  // v1.69: de band voor de f_t. Buiten 0–82 °C of onbekend gaat voor; zonder
+  // antwoord (brons, of de vraag nog niet gezien) kamertemperatuur.
+  function omgevingstemperatuurUit(a) {
+    if (a.temperatuur === 'buiten') return 'buiten';
+    if (a.temperatuur === 'weetniet') return 'weetniet';
+    return ['tot25', 'tot40', 'tot60', 'tot82', 'weetniet'].indexOf(a.omgevingstemperatuur) !== -1
+      ? a.omgevingstemperatuur : 'tot25';
   }
 
   // v1.52 (besluit opdrachtgever 13-10-2026): het bewegingsprofiel als
@@ -7490,6 +7707,7 @@ var WizardLogica = (function () {
     orientatie: overgenomen('de inbouwrichting'),
     smering: overgenomen('de smering'),
     belastingsaart: overgenomen('de belastingsaart'),
+    omgevingstemperatuur: overgenomen('de werktemperatuur'),
     draadCoating: 'Afgeleid uit uw antwoord over de coating.',
     koppeling: overgenomen('de koppeling')
   };
@@ -7501,6 +7719,7 @@ var WizardLogica = (function () {
   var AANNAME_BRON = {
     lagering: ['lagering', 'de tool rekent met vast-los, de gangbare opstelling'],
     belastingsaart: ['belastingsaart', 'de tool rekent met de zwaarste belastingsaart'],
+    omgevingstemperatuur: ['omgevingstemperatuur', 'de tool rekent met 60–82 °C'],
     orientatie: ['orientatie', 'de tool rekent voorzichtigheidshalve met verticaal'],
     bedrijf: ['bedrijf', null],
     materiaal: ['omgeving', 'de tool gaat uit van de standaarduitvoering'],
@@ -8148,15 +8367,20 @@ var Offerte = (function () {
       if (typeof grenzen.vlaktedruk === 'number') {
         regels.push('Vlaktedruk moer (' + fmt(grenzen.moerlengte, 0) + ' mm): ' + fmt(grenzen.vlaktedruk, 2) +
           ' N/mm² (' + (grenzen.pMax > 0
-            ? 'toelaatbaar bij ' + fmt(grenzen.vgTabel, 1) + ' m/s: ' + fmt(grenzen.pMax, 1) +
+            ? 'toelaatbaar bij ' + fmt(grenzen.vgTabel, 1) + ' m/s' +
+              (typeof grenzen.fCorrectie === 'number' ? ' gecorrigeerd' : '') + ': ' + fmt(grenzen.pMax, 1) +
               ' N/mm², veiligheid ' + fmt(grenzen.veiligheidVlaktedruk, 2) + ', '
             : 'glijsnelheid boven de tabel, ') +
           (grenzen.vlaktedrukOk ? 'voldoet' : 'grens overschreden') + ')');
       }
       if (typeof grenzen.edMax === 'number') {
+        // v1.69: bij kunststof de correctiefactoren en geen PV-waarde.
+        if (Rekenkern.correctieKunststofTekst(grenzen)) regels.push(Rekenkern.correctieKunststofTekst(grenzen));
         regels.push('Toelaatbare inschakelduur: ' + grenzen.edMax + ' % (max. ' + Rekenkern.edPer10Min(grenzen.edMax) +
-          '; PV-waarde ' + fmt(grenzen.pvWaarde, 0) +
-          ' N/mm²·m/min, f_i ' + fmt(grenzen.fi, 2) + '); ' + grenzen.edSmering);
+          '; ' + Rekenkern.inschakelduurDetail(grenzen, fmt) + '); ' + grenzen.edSmering);
+        var levensduurOfferte = Rekenkern.levensduurKunststofTekst(grenzen.kunststofLevensduurUren,
+          grenzen.kunststofLevensduurKm);
+        if (levensduurOfferte) regels.push(levensduurOfferte);
       }
       // Niet elke trapeziummaat staat in de BFM-draaggetaltabel (bijv.
       // Tr 48x8, zie het catalogus-blok): zonder bekend draaggetal blijft
@@ -9305,6 +9529,8 @@ var Afbeeldingen = (function () {
     orientatie: 'horizontaal',
     // v1.35: gesmeerd en de veiligste belastingsaart tot de klant kiest.
     belastingsaart: 'weetniet', smering: 'gesmeerd',
+    // v1.69: kamertemperatuur (testconditie van de kromme) tot de klant kiest.
+    omgevingstemperatuur: 'tot25',
     // v1.54: 50 mm uitloop standaard aan.
     uitloop: 'ja'
   };
@@ -9363,6 +9589,10 @@ var Afbeeldingen = (function () {
       hard: 'Constant, harde start/stop (f_i 0,4)', variabel: 'Sterk variabel (f_i 0,3)',
       schokken: 'Schokken en/of trillingen (f_i 0,2)', weetniet: 'Weet ik niet (f_i 0,2)' },
     smering: { gesmeerd: 'Gesmeerd', droog: 'Droog (zonder smering)' },
+    // v1.69: de f_t staat erbij, zoals bij de belastingsaart de f_i.
+    omgevingstemperatuur: { tot25: 'Tot 25 °C (f_t 1,0)', tot40: '25–40 °C (f_t 0,87)',
+      tot60: '40–60 °C (f_t 0,72)', tot82: '60–82 °C (f_t 0,55)',
+      buiten: 'Onder 0 °C of boven 82 °C (MCA beoordeelt; f_t 0,55)', weetniet: 'Weet ik niet (f_t 0,55)' },
     uitloop: { ja: 'Ja, 50 mm extra slag', nee: 'Nee, geen uitloop' }
   };
 
@@ -10282,13 +10512,23 @@ var Afbeeldingen = (function () {
     inhoud.appendChild(regelMetIcoon(
       'Vlaktedruk moer (' + fmt(r.moerlengte, 0) + ' mm): ' + fmt(r.vlaktedruk, 2) + ' N/mm² (' +
       (r.pMax > 0
-        ? 'toelaatbaar bij ' + fmt(r.vgTabel, 1) + ' m/s: ' + fmt(r.pMax, 1) + ' N/mm²; veiligheid ' +
+        ? 'toelaatbaar bij ' + fmt(r.vgTabel, 1) + ' m/s' + (typeof r.fCorrectie === 'number' ? ' gecorrigeerd' : '') +
+          ': ' + fmt(r.pMax, 1) + ' N/mm²; veiligheid ' +
           fmt(r.veiligheidVlaktedruk, 2)
         // v1.45: boven de tabel geen "0,0 N/mm²; veiligheid 0,00".
-        : 'de glijsnelheid ligt boven de tabel voor dit moermateriaal') + ')',
+        : (typeof r.fCorrectie === 'number' ? 'de gecorrigeerde glijsnelheid ligt boven de tabel voor een kunststof moer'
+          : 'de glijsnelheid ligt boven de tabel voor dit moermateriaal')) + ')',
       r.vlaktedrukOk));
+    // v1.69: bij kunststof de correctiefactoren, de inschakelduur zonder PV
+    // en de levensduurindicatie.
+    var correctieRegel = Rekenkern.correctieKunststofTekst(r);
+    if (correctieRegel) inhoud.appendChild(toelichting(correctieRegel));
     inhoud.appendChild(regel('Toelaatbare inschakelduur: ' + r.edMax + ' % (max. ' + Rekenkern.edPer10Min(r.edMax) +
-      '; PV-waarde ' + fmt(r.pvWaarde, 0) + ' N/mm²·m/min, f_i ' + fmt(r.fi, 2) + '); ' + r.edSmering));
+      '; ' + Rekenkern.inschakelduurDetail(r, fmt) + '); ' + r.edSmering));
+    var tempRegel = typeof r.fCorrectie === 'number' ? Rekenkern.temperatuurKunststofMelding(r.omgevingstemperatuur) : null;
+    if (tempRegel) inhoud.appendChild(toelichting(tempRegel));
+    var levensduurRegel = Rekenkern.levensduurKunststofTekst(r.kunststofLevensduurUren, r.kunststofLevensduurKm);
+    if (levensduurRegel) inhoud.appendChild(toelichting(levensduurRegel));
     // v1.53: let-op boven 1,5 m/s.
     var vgMelding = Rekenkern.glijsnelheidMelding(r.glijsnelheid);
     if (vgMelding) inhoud.appendChild(toelichting(vgMelding));
@@ -10307,7 +10547,8 @@ var Afbeeldingen = (function () {
     return '✓ voldoet · ✗ voldoet niet. Kritisch toerental (n_cr,max): het hoogste toerental voordat ' +
       'de spindel gaat trillen. ' + (type === 'draadspindel' ? ''
         : 'Knikbelasting (F_k,max): de hoogste drukkracht voordat de spindel uitknikt. ') +
-      (type === 'trapezium' ? 'PV-waarde: vlaktedruk maal glijsnelheid; f_i: factor voor de belastingsaart. ' : '') +
+      (type === 'trapezium' ? 'PV-waarde: vlaktedruk maal glijsnelheid; f_i: factor voor de belastingsaart; f_t en f_c ' +
+        '(kunststof moer): factor voor de omgevingstemperatuur en voor het aan-uitbedrijf. ' : '') +
       'Benodigd en opgegeven: de waarden van uw toepassing.';
   }
 
