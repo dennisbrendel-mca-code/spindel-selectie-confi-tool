@@ -4,6 +4,7 @@
   Bij elke update: versie +0.1 en de datum (dd-mm-jjjj), bovenaan toevoegen,
   en dezelfde versie en datum in de kopbalk zetten (id="toolVersie").
 
+  1.70  27-11-2026  Opmaak volgens het MCA ontwerpsysteem (tokens, mca-btn, mca-alert): compacte kop met het logo, kaarten met afgeronde hoeken, lettertype Fugue met Outfit als vervanger, zwevende knop Verder; rekenkern, catalogus en advies ongewijzigd
   1.69  24-11-2026  Kunststof trapeziummoer: correctiefactoren f_i (belastingsaart), f_t (nieuwe vraag omgevingstemperatuur) en f_c (aan-uitbedrijf uit het bewegingsprofiel) op de glijsnelheid; inschakelduur vast hoogstens 10 % (geen PV-route); levensduurindicatie in bewegingsuren en km slag
   1.68  19-11-2026  Kunststof trapeziummoer: toelaatbare vlaktedruk volgt de p–glijsnelheid-kromme (7 N/mm² bij 0,1 m/s tot 0,2 N/mm² bij 3,3 m/s), was 1 N/mm² tot 0,6 m/s
   1.67  19-11-2026  Leverprogramma RVS 316 (1.4401) trapeziumspindels: E = RVS 316 bij elke maat behalve Tr 48×8, links en rechts; D = RVS 304 volgens de catalogustabel
@@ -82,18 +83,215 @@
 <title>MCA Spindel Tool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <style>
+/* MCA-ONTWERPSYSTEEM:BEGIN (kopie van 2026-11-27, gezet door tools/ontwerpsysteem.js; niet met de hand aanpassen) */
+/* MCA ontwerpsysteem — generated from tokens.json */
 :root {
-  --linear:   #be0068;
-  --motion:   #0c2c65;
-  --robotics: #9fa0d0;
-  --offwhite: #f4f6f8;
-  --rand:     #dde2ea;
-  --gedempt:  #56637f; /* v1.45: was #6b7a99, te weinig contrast (WCAG 4,5:1) */
-  --oppervlak:#ffffff;
-  --goed:     #1a8754;
-  --waarschuwing: #c85a00;
+  --linear: #be0068; /* Huisstijlkleur Linear (magenta). Primaire knop, labels voor het vakgebied linear, accenten en korte koppen. Wit erop: 6,2:1. */
+  --linear-hover: #9e0057; /* Hover- en actieve staat van linear-vlakken en -knoppen. */
+  --linear-tint: #fbe6f0; /* Lichte achtergrond voor iconen en badges in linear. Tekst erop in linear of motion. */
+  --motion: #0c2c65; /* Huisstijlkleur Motion (blauw). Koppen, secundaire knop, donkere secties, footer. Draagt samen met surface de pagina. Wit erop: 13,4:1. */
+  --motion-hover: #08214d; /* Hover- en actieve staat van motion-knoppen. */
+  --robotics: #9fa0d0; /* Huisstijlkleur Robotics (lila). Alleen vlakken, randen en labels met motion-tekst erop. NIET voor kleine tekst op licht: contrast te laag (2,2:1 op wit); motion erop: 6,1:1. */
+  --rubix: #ffe000; /* Rubix-geel. Alleen voor het Rubix-vlak in het logo en het label 'a Rubix company'. Nooit als UI-kleur. */
+  --surface: #f4f6f8; /* Off white. Achtergrond van pagina's en afwisselende secties. */
+  --surface-card: #ffffff; /* Kaarten, formulieren, invoervelden en witte secties. */
+  --surface-muted: #e6eaf1; /* Placeholder voor afbeeldingen, uitgeschakelde velden, rijen in tabellen. */
+  --ink: #333333; /* Tekstgrijs. Lopende tekst op surface en surface-card (12,6:1 op wit). */
+  --ink-heading: var(--motion); /* Koppen op lichte achtergrond. */
+  --ink-secondary: #3e4a63; /* Introteksten en beschrijvingen in kaarten (8,9:1 op wit). */
+  --ink-muted: #5b6782; /* Placeholders, metadata, datums, hulpteksten (5,7:1 op wit, 5,3:1 op surface). */
+  --border: #e3e7ee; /* Scheidingslijnen tussen secties en rijen. Decoratief, niet voor invoervelden. */
+  --border-strong: #8a94a8; /* Rand van invoervelden en selects op wit (3,1:1). */
+  --on-dark: #ffffff; /* Tekst en iconen op motion en linear. */
+  --on-dark-muted: #dcddf0; /* Secundaire tekst op motion (10,0:1). */
+  --on-dark-accent: #f9b8d6; /* Kopjes en labels op motion, bijvoorbeeld in de footer (8,2:1). */
+  --focus: var(--linear); /* Focusring van knoppen, links en velden: 3px, 2px offset. */
+  --success: #1d7a46; /* Aanvulling voor webtools, niet uit het huisstijlbestand. Bevestigingen en geslaagde berekeningen (4,7:1 op success-tint). */
+  --success-tint: #e6f4ec; /* Achtergrond van een succesmelding. */
+  --warning: #9a5b00; /* Aanvulling voor webtools. Waarschuwingen, bijvoorbeeld een waarde buiten bereik (4,9:1 op warning-tint). */
+  --warning-tint: #fdf3e1; /* Achtergrond van een waarschuwing. */
+  --error: #b42318; /* Aanvulling voor webtools. Foutmeldingen en ongeldige invoer (5,8:1 op error-tint). Niet verwarren met linear: fouten altijd met icoon en tekst. */
+  --error-tint: #fdecea; /* Achtergrond van een foutmelding. */
+  --shadow-card: 0 1px 2px rgba(12, 44, 101, 0.08); /* Kaarten op surface in rust. */
+  --shadow-card-hover: 0 10px 28px rgba(12, 44, 101, 0.14); /* Klikbare kaart bij hover. */
+  --shadow-float: 0 8px 28px rgba(6, 22, 56, 0.28); /* Zoekbalk op een donkere of beeldachtergrond. */
+}
+:root {
+  --space-1: 4px; /* Kleinste stap: tussen icoon en tekst in een label. */
+  --space-2: 8px; /* Tussen knop en icoon, tussen gestapelde knoppen. */
+  --space-3: 12px; /* Tussen label en veld, tussen regels in een kaart. */
+  --space-4: 16px; /* Zijmarge op mobiel, gap in formulieren. */
+  --space-5: 24px; /* Padding van kaarten, gap in rasters. */
+  --space-6: 32px; /* Zijmarge op desktop (container-padding). */
+  --space-7: 40px; /* Tussen sectiekop en inhoud. */
+  --space-8: 64px; /* Padding van compacte secties. */
+  --space-9: 88px; /* Padding boven en onder een standaardsectie op desktop. Op mobiel space-8. */
+  --radius-none: 0px; /* Drukwerk en offertes volgens het huisstijlbestand: rechte hoeken. */
+  --radius-sm: 4px; /* Web: knoppen, invoervelden, labels. */
+  --radius-md: 6px; /* Zoekbalk en meldingen. */
+  --radius-lg: 8px; /* Kaarten, tegels, afbeeldingen. */
+  --bp-s: 640px; /* Telefoon landschap. */
+  --bp-m: 960px; /* Tablet. Onder deze breedte: mobiele typografie en gestapelde kolommen. */
+  --bp-l: 1200px; /* Desktop. */
+  --container: 1280px; /* Maximale breedte van de inhoud. */
+  --font-sans: Fugue, Outfit, system-ui, sans-serif;
+  --text-h1: 600 60px/62px var(--font-sans); /* Paginatitel, één per pagina. Op mobiel 32px / 1,15. */
+  --text-h2: 600 44px/46px var(--font-sans); /* Sectiekop. Op mobiel 30px. */
+  --text-h3: 600 26px/32px var(--font-sans); /* Kop van een kaart of subsectie. */
+  --text-h4: 600 20px/26px var(--font-sans); /* Kop in compacte kaarten, tegels en tools. */
+  --text-body-lg: 400 20px/30px var(--font-sans); /* Intro onder een paginatitel. */
+  --text-body: 400 18px/28px var(--font-sans); /* Lopende tekst. Regelbreedte maximaal 70 tekens. */
+  --text-body-sm: 400 15px/23px var(--font-sans); /* Tekst in kaarten, formulieren en tools. */
+  --text-label: 600 14px/20px var(--font-sans); /* Eyebrow boven een kop en vakgebiedlabels. Altijd hoofdletters (text-transform), in linear of motion. */
+  --text-button: 600 16px/20px var(--font-sans); /* Knoptekst. Zinsvorm, geen hoofdletters. */
+  --text-caption: 400 13px/18px var(--font-sans); /* Hulpteksten, bronvermelding, voetnoten. */
+}
+/* MCA ontwerpsysteem — componenten. Laad na tokens.css. Lettertype: Fugue, anders Outfit (Google Fonts). */
+
+.mca, .mca * { box-sizing: border-box; }
+.mca { font-family: var(--font-sans); color: var(--ink); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.mca :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Knoppen ---------- */
+.mca-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 24px; border: 2px solid transparent; border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.2;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.mca-btn svg { width: 18px; height: 18px; flex: none; }
+.mca-btn--primary { background: var(--linear); color: var(--on-dark); }
+.mca-btn--primary:hover { background: var(--linear-hover); color: var(--on-dark); }
+.mca-btn--secondary { background: var(--motion); color: var(--on-dark); }
+.mca-btn--secondary:hover { background: var(--motion-hover); color: var(--on-dark); }
+.mca-btn--outline { background: transparent; color: var(--motion); border-color: var(--motion); }
+.mca-btn--outline:hover { background: var(--motion); color: var(--on-dark); }
+.mca-btn--on-dark { background: transparent; color: var(--on-dark); border-color: var(--on-dark); }
+.mca-btn--on-dark:hover { background: var(--on-dark); color: var(--motion); }
+.mca-btn--link { min-height: 0; padding: 0; border: 0; background: none; color: var(--linear); }
+.mca-btn--link:hover { color: var(--linear-hover); text-decoration: underline; }
+.mca-btn--sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.mca-btn--block { width: 100%; }
+.mca-btn[disabled], .mca-btn[aria-disabled="true"] { background: var(--surface-muted); color: var(--ink-muted); border-color: transparent; cursor: not-allowed; }
+
+/* ---------- Labels ---------- */
+.mca-eyebrow { display: block; margin: 0 0 var(--space-3); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--linear); }
+.mca-tag { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; line-height: 20px; letter-spacing: .08em; text-transform: uppercase; }
+.mca-tag--linear { background: var(--linear); color: var(--on-dark); }
+.mca-tag--motion { background: var(--motion); color: var(--on-dark); }
+.mca-tag--robotics { background: var(--robotics); color: var(--motion); }
+.mca-tag--rubix { background: var(--rubix); color: var(--motion); text-transform: none; letter-spacing: 0; }
+.mca-tag--neutral { background: var(--surface-muted); color: var(--motion); }
+
+/* ---------- Sectiekop ---------- */
+.mca-section-head { max-width: 680px; }
+.mca-section-head h2 { margin: 0 0 14px; font-size: 44px; line-height: 46px; font-weight: 600; color: var(--ink-heading); }
+.mca-section-head p { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink-secondary); }
+@media (max-width: 959px) { .mca-section-head h2 { font-size: 30px; line-height: 1.2; } }
+
+/* ---------- Formuliervelden ---------- */
+.mca-field { display: flex; flex-direction: column; gap: 6px; }
+.mca-field__label { font-size: 15px; font-weight: 600; color: var(--motion); }
+.mca-field__hint { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.mca-input, .mca-select {
+  width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  background: var(--surface-card); color: var(--ink); font-family: var(--font-sans); font-size: 16px;
+}
+.mca-input::placeholder { color: var(--ink-muted); opacity: 1; }
+.mca-input:focus, .mca-select:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--motion); }
+.mca-select { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--motion) 50%), linear-gradient(135deg, var(--motion) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; }
+.mca-input-unit { display: flex; }
+.mca-input-unit .mca-input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.mca-input-unit span { display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--border-strong); border-left: 0; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface); font-size: 15px; color: var(--ink-secondary); }
+.mca-field--error .mca-input { border-color: var(--error); }
+.mca-field--error .mca-field__hint { color: var(--error); }
+
+/* ---------- Zoekbalk ---------- */
+.mca-search { display: flex; align-items: stretch; width: 100%; max-width: 680px; height: 64px; background: var(--surface-card); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-float); }
+.mca-search:focus-within { box-shadow: var(--shadow-float), 0 0 0 3px var(--focus); }
+.mca-search__icon { display: flex; align-items: center; padding: 0 4px 0 20px; color: var(--ink-muted); }
+.mca-search__icon svg { width: 22px; height: 22px; }
+.mca-search input { flex: 1; min-width: 0; border: 0; outline: none; padding: 0 14px; background: transparent; font-family: var(--font-sans); font-size: 17px; color: var(--motion); }
+.mca-search input::placeholder { color: var(--ink-muted); opacity: 1; }
+.mca-search button { flex: none; border: 0; padding: 0 28px; background: var(--motion); color: var(--on-dark); font-family: var(--font-sans); font-size: 16px; font-weight: 600; cursor: pointer; }
+.mca-search button:hover { background: var(--motion-hover); }
+@media (max-width: 639px) { .mca-search { height: 52px; } .mca-search input { font-size: 16px; } .mca-search button { padding: 0 18px; } }
+
+/* ---------- Kaarten en tegels ---------- */
+.mca-card { background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-5); }
+.mca-tile { display: flex; flex-direction: column; background: var(--surface-card); border-radius: var(--radius-lg); overflow: hidden; color: var(--motion); text-decoration: none; box-shadow: var(--shadow-card); transition: box-shadow .2s, transform .2s; }
+.mca-tile:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); color: var(--motion); }
+.mca-tile__media { position: relative; height: 180px; background: var(--surface-muted); }
+.mca-tile__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mca-tile__media .mca-tag { position: absolute; top: 14px; left: 14px; }
+.mca-tile__body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 22px 24px 24px; }
+.mca-tile__title { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 600; color: var(--motion); }
+.mca-tile__text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-secondary); }
+.mca-tile__more { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--linear); }
+.mca-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5); }
+
+/* ---------- USP ---------- */
+.mca-usp { display: flex; gap: var(--space-4); align-items: flex-start; }
+.mca-usp__icon { flex: none; width: 48px; height: 48px; border-radius: var(--radius-lg); background: var(--linear-tint); color: var(--linear); display: flex; align-items: center; justify-content: center; }
+.mca-usp__icon svg { width: 24px; height: 24px; }
+.mca-usp__title { margin: 0 0 4px; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--motion); }
+.mca-usp__text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-secondary); }
+
+/* ---------- Specificatietabel ---------- */
+.mca-specs { width: 100%; border-collapse: collapse; font-size: 15px; }
+.mca-specs th, .mca-specs td { padding: 10px 0; border-bottom: 1px solid var(--robotics); text-align: left; font-weight: 400; }
+.mca-specs th { color: var(--ink); }
+.mca-specs td { text-align: right; color: var(--motion); font-weight: 600; font-variant-numeric: tabular-nums; }
+.mca-strip { display: flex; height: 8px; }
+.mca-strip span { flex: 1; }
+.mca-strip span:nth-child(1) { background: var(--linear); }
+.mca-strip span:nth-child(2) { background: var(--motion); }
+.mca-strip span:nth-child(3) { background: var(--robotics); }
+
+/* ---------- Meldingen ---------- */
+.mca-alert { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius-md); font-size: 15px; line-height: 1.5; }
+.mca-alert svg { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+.mca-alert strong { display: block; font-weight: 600; }
+.mca-alert--info { background: var(--surface); color: var(--motion); }
+.mca-alert--success { background: var(--success-tint); color: var(--success); }
+.mca-alert--warning { background: var(--warning-tint); color: var(--warning); }
+.mca-alert--error { background: var(--error-tint); color: var(--error); }
+
+/* ---------- Contactkaart ---------- */
+.mca-contact { display: flex; flex-direction: column; gap: 18px; padding: 28px; background: var(--surface-card); border-radius: var(--radius-lg); border-top: 4px solid var(--motion); }
+.mca-contact--linear { border-top-color: var(--linear); }
+.mca-contact--robotics { border-top-color: var(--robotics); }
+.mca-contact__field { margin: 0 0 2px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.mca-contact__name { margin: 0; font-size: 19px; font-weight: 600; color: var(--motion); }
+.mca-contact__place { margin: 2px 0 0; font-size: 14px; color: var(--ink-muted); }
+.mca-contact__call { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--motion); color: var(--on-dark); font-size: 15px; text-decoration: none; }
+.mca-contact__call:hover { background: var(--motion-hover); color: var(--on-dark); }
+.mca-contact__call b { font-weight: 600; }
+
+/* ---------- Donkere sectie ---------- */
+.mca-dark { background: var(--motion); color: var(--on-dark); }
+.mca-dark h1, .mca-dark h2, .mca-dark h3 { color: var(--on-dark); }
+.mca-dark p { color: var(--on-dark-muted); }
+.mca-dark .mca-eyebrow { color: var(--on-dark-accent); }
+/* MCA-ONTWERPSYSTEEM:EINDE */
+
+/* ── Opmaak van de spindeltool zelf (v1.70) ───────────────────────────────
+   Gebouwd met het MCA ontwerpsysteem: alleen tokens, geen losse kleuren.
+   Uit het systeem komen mca-btn (knoppen), mca-alert (meldingen in de wizard)
+   en de waarden voor velden, kaarten en labels. De eigen klassen blijven
+   bestaan, omdat de code erop zoekt. Eigen onderdelen: kopbalk, voortgang,
+   keuzekaarten, tekening, bestelcode, tabellen, offertevenster en zelftest. */
+:root {
+  /* namen uit de tool, nu gelijk aan de tokens van het ontwerpsysteem */
+  --offwhite: var(--surface);
+  --rand: var(--border);
+  --gedempt: var(--ink-muted);
+  --oppervlak: var(--surface-card);
+  --goed: var(--success);
+  --waarschuwing: var(--warning);
 }
 * { box-sizing: border-box; }
 /* Zonder deze regel wint een expliciete `display` in een eigen class (zoals
@@ -103,71 +301,55 @@
    `element.hidden = true` is gezet. !important dwingt hier altijd verbergen af. */
 [hidden] { display: none !important; }
 html, body { max-width: 100%; overflow-x: hidden; }
-body {
+body.mca {
   margin: 0;
-  font-family: Fugue, Barlow, sans-serif;
-  color: var(--motion);
-  background: var(--offwhite);
+  font-size: 15px;
+  line-height: 23px;
+  background: var(--surface);
 }
-h1, h2, h3, .kop {
-  font-family: Fugue, 'Barlow Condensed', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
+h1, h2, h3, .kop { font-family: var(--font-sans); }
 
-/* ── Topbar ── */
+/* ── Kopbalk: de compacte kop die voor alle MCA tools geldt ──
+   Logo, titel met het versienummer en de knoppen op één regel, met een lijn
+   eronder. Blijft boven in beeld staan. */
 .topbar {
-  background: var(--motion); color: #fff; padding: 0 20px;
+  background: var(--surface); padding: var(--space-3) var(--space-5);
   display: flex; align-items: center; justify-content: space-between;
-  min-height: 60px; position: sticky; top: 0; z-index: 50;
-  border-bottom: 3px solid var(--linear);
-  box-shadow: 0 2px 10px rgba(12,44,101,.18);
-  flex-wrap: wrap; gap: 8px; row-gap: 6px;
+  min-height: 72px; position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: var(--space-2) var(--space-5);
 }
-.topbar .merk { display: flex; align-items: center; gap: 14px; min-width: 0; flex-wrap: wrap; row-gap: 4px; }
-.topbar .logo {
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: 1.15rem;
-  font-weight: 700; letter-spacing: .04em; white-space: nowrap;
-}
-.topbar .logo .accent { color: var(--linear); }
-.topbar .logo .dim { color: var(--robotics); }
-.topbar .scheiding { width: 1px; height: 24px; background: rgba(255,255,255,.25); flex: none; }
-.topbar .titel {
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: .78rem;
-  text-transform: uppercase; letter-spacing: .1em; color: var(--robotics); white-space: nowrap;
-}
-.topbar .versie {
-  font-size: .7rem; letter-spacing: .04em; color: rgba(255,255,255,.55); white-space: nowrap;
-}
-.topbar .acties { display: flex; gap: 8px; flex: none; flex-wrap: wrap; max-width: 100%; }
+.topbar .merk { display: flex; align-items: center; gap: var(--space-5); min-width: 0; flex-wrap: wrap; row-gap: var(--space-1); }
+.topbar .logo { display: block; flex: none; height: 48px; width: auto; }
+.topbar .titel-blok { min-width: 0; }
+.topbar .titel { margin: 0; font: var(--text-h3); color: var(--ink-heading); white-space: nowrap; }
+.topbar .versie { font: var(--text-caption); color: var(--ink-muted); white-space: nowrap; }
+.topbar .acties { display: flex; gap: var(--space-2); flex: none; flex-wrap: wrap; max-width: 100%; }
 /* v1.45: op een telefoon vielen de knoppen buiten beeld; ze lopen nu door
-   naar een tweede regel, en versie en scheidingsstreep verdwijnen. */
-@media (max-width: 520px) {
+   naar een tweede regel, en het versienummer verdwijnt. */
+@media (max-width: 639px) {
+  .topbar { padding: var(--space-3) var(--space-4); }
+  .topbar .logo { height: 40px; }
+  .topbar .titel { font: var(--text-h4); }
   .topbar .acties { flex: 1 1 100%; }
-  .topbar .versie, .topbar .scheiding { display: none; }
+  .topbar .versie { display: none; }
 }
-.topbar .topbar-rechts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.knop {
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: .82rem; font-weight: 600;
-  letter-spacing: .05em; text-transform: uppercase; border-radius: 5px; cursor: pointer;
-  padding: 7px 14px; border: 1.5px solid transparent; white-space: nowrap;
-}
-.knop-reset { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
-.knop-reset:hover { background: rgba(255,255,255,.12); }
-.knop-offerte { background: var(--linear); color: #fff; border-color: var(--linear); }
-.knop-offerte:hover { background: #9a0055; }
-.knop-kopieer { background: #fff; color: var(--motion); border-color: var(--rand); flex: none; }
-.knop-kopieer:hover { border-color: var(--motion); }
+.topbar .topbar-rechts { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+
+/* ── Knoppen: mca-btn uit het ontwerpsysteem; hier alleen wat de tool erbij nodig heeft ── */
+.knop { white-space: nowrap; }
+.knop-kopieer { flex: none; }
+.knop:disabled { cursor: not-allowed; }
 
 /* ── Lay-out ── */
-.inhoud { max-width: 1240px; margin: 0 auto; padding: 22px 18px 48px; width: 100%; }
-.raster { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.inhoud { max-width: var(--container); margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-7); width: 100%; }
+.raster { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 @media (max-width: 860px) { .raster { grid-template-columns: 1fr; } }
 /* FB-005 (v1.42): de uitkomsten (tekening, bestelcode, grenzen) blijven in
    beeld terwijl de klant door de velden scrolt; past de kolom niet in het
-   venster, dan scrolt hij zelf. 76px = kopbalk (60px) + marge. */
+   venster, dan scrolt hij zelf. 88px = kopbalk (72px) + marge. */
 @media (min-width: 861px) {
-  .rechterkolom { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; }
+  .rechterkolom { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; }
 }
 /* FB-005 (v1.42): op brede schermen drie kolommen — Specificaties, Belasting
    & inbouw, uitkomsten — zodat de invoer half zo lang wordt. display:
@@ -176,69 +358,67 @@ h1, h2, h3, .kop {
    Belasting & inbouw ook op een laptopscherm naast de specificaties staat
    in plaats van eronder. Onder 1280px wordt de tekening te klein. */
 @media (min-width: 1280px) {
-  #configuratorView.inhoud { max-width: 1240px; }
   #configuratorView .raster { grid-template-columns: minmax(0, 320px) minmax(0, 320px) minmax(0, 1fr); }
   #configuratorView .linkerkolom, #configuratorForm { display: contents; }
 }
 @media (min-width: 1400px) {
-  #configuratorView .raster { grid-template-columns: minmax(0, 360px) minmax(0, 360px) minmax(0, 1fr); }
+  #configuratorView .raster { grid-template-columns: minmax(0, 340px) minmax(0, 340px) minmax(0, 1fr); }
 }
 
-/* ── Kaarten ── */
-.kaart { background: var(--oppervlak); border: 1px solid var(--rand); border-radius: 8px;
-  overflow: hidden; margin-bottom: 16px; min-width: 0; }
+/* ── Kaarten: wit vlak met afgeronde hoeken en een lichte schaduw, kop in motion ── */
+.kaart { background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  overflow: hidden; margin-bottom: var(--space-4); min-width: 0; }
 .kaart:last-child { margin-bottom: 0; }
 .kaart-kop {
-  background: var(--motion); color: #fff; padding: 9px 16px; margin: 0;
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: .85rem; font-weight: 700;
-  letter-spacing: .07em; text-transform: uppercase;
+  padding: var(--space-4) var(--space-4) 0; margin: 0;
+  font: var(--text-h4); color: var(--ink-heading);
 }
 /* margin:0 hierboven: kaart-kop is nu ook een <h2> (taak 11, focusdoel). */
 .herkomst-badge {
-  display: inline-block; margin-left: 6px; font-size: .62rem; font-weight: 700;
-  letter-spacing: .03em; text-transform: none; color: var(--motion); background: #eef1fb;
-  border: 1px solid var(--robotics); border-radius: 3px; padding: 1px 5px; cursor: help;
+  display: inline-block; margin-left: 6px; font-size: 11px; line-height: 16px; font-weight: 600;
+  color: var(--motion); background: var(--surface-muted);
+  border-radius: var(--radius-sm); padding: 1px 6px; cursor: help;
   vertical-align: middle;
 }
-.kaart-inhoud { padding: 16px; overflow-wrap: anywhere; }
+.kaart-inhoud { padding: var(--space-4); overflow-wrap: anywhere; }
 
 /* ── Overzicht passende spindeltypen (v1.22): kaarten naast elkaar, op een smal scherm onder elkaar ── */
-.passend-rij { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; align-items: stretch; }
+.passend-rij { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4); align-items: stretch; }
 .passend-rij .passend-kaart { margin-bottom: 0; display: flex; flex-direction: column; min-width: 0; }
 .passend-kaart .kaart-inhoud { display: flex; flex-direction: column; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.passend-kaart.aanbevolen { border-color: var(--linear); box-shadow: 0 0 0 1px var(--linear) inset; }
+.passend-kaart.aanbevolen { box-shadow: 0 0 0 2px var(--linear), var(--shadow-card); }
 .passend-label {
-  display: inline-block; align-self: flex-start; margin: 0 0 8px; padding: 2px 8px; border-radius: 3px;
-  background: var(--linear); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  display: inline-block; align-self: flex-start; margin: 0 0 var(--space-2); padding: 4px 12px; border-radius: var(--radius-sm);
+  background: var(--linear); color: var(--on-dark); font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
 }
 .passend-kaart .passend-kies, .passend-kaart .passend-miniatuur { margin-top: auto; align-self: stretch; max-width: 100%; white-space: normal; text-align: center; }
-.passend-engineer { margin-bottom: 16px; background: #fff; color: var(--motion); border-color: var(--motion); }
-.passend-engineer:hover { background: #eef1fb; }
+.passend-engineer { margin-bottom: var(--space-4); }
 
-/* ── Formuliervelden ── */
-.veld { margin-bottom: 12px; min-width: 0; }
+/* ── Formuliervelden: maten van mca-field, compact (40 px hoog) omdat de configurator veel velden heeft ── */
+.veld { margin-bottom: var(--space-3); min-width: 0; }
 /* v1.52: bewegingsprofiel */
-.profiel-editor { margin: 6px 0 16px; padding: 12px; border: 1.5px dashed var(--rand); border-radius: 6px; }
-.profiel-vink { font-weight: 600; color: var(--motion); display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.profiel-editor { margin: 6px 0 var(--space-4); padding: var(--space-3); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
+.profiel-vink { font-weight: 600; color: var(--motion); display: flex; gap: var(--space-2); align-items: center; cursor: pointer; }
 .profiel-schuif { overflow-x: auto; max-width: 100%; }
-.profiel-tabel { border-collapse: collapse; width: 100%; min-width: 420px; margin: 8px 0; font-size: .85rem; }
-.profiel-tabel th { text-align: left; font-weight: 600; color: var(--gedempt); padding: 4px; }
+.profiel-tabel { border-collapse: collapse; width: 100%; min-width: 420px; margin: var(--space-2) 0; font-size: 14px; }
+.profiel-tabel th { text-align: left; font-weight: 600; color: var(--ink-muted); padding: 4px; }
 .profiel-tabel td { padding: 3px 4px; }
-.profiel-tabel input { width: 100%; min-width: 0; padding: 5px 6px; border: 1.5px solid var(--rand); border-radius: 4px; font: inherit; }
+.profiel-tabel input { width: 100%; min-width: 0; padding: 5px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font: inherit; color: var(--ink); background: var(--surface-card); }
 .profiel-tabel td:first-child input { min-width: 110px; }
-.profiel-weg { padding: 2px 8px; }
-.profiel-knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+.profiel-weg { min-height: 32px; padding: 0 var(--space-2); }
+.profiel-knoppen { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .veld:last-child { margin-bottom: 0; }
 .veld label {
-  display: block; font-size: .74rem; font-weight: 600; color: var(--motion);
-  text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px;
+  display: block; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--motion);
+  margin-bottom: 4px;
 }
 .veld select, .veld input {
-  width: 100%; max-width: 100%; padding: 7px 10px; border: 1.5px solid var(--rand); border-radius: 5px;
-  font-family: Fugue, Barlow, sans-serif; font-size: .89rem; color: var(--motion);
-  background: var(--offwhite);
+  width: 100%; max-width: 100%; height: 40px; padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: 15px; color: var(--ink);
+  background: var(--surface-card);
 }
-.veld select:focus, .veld input:focus { outline: none; border-color: var(--linear); background: #fff; }
+.veld input[type=file] { height: auto; padding: var(--space-2) var(--space-3); }
+.veld select:focus, .veld input:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--motion); }
 /* De koppen met tabindex="-1" krijgen bij het laden en bij elke stap de focus
    (toonScherm, voor schermlezers en toetsenbord). Ze zijn niet klikbaar en niet
    met Tab te bereiken, dus geen zichtbare focusrand (feedback 12-10-2026). */
@@ -246,46 +426,40 @@ h1, h2, h3, .kop {
 
 /* ── Tekenpaneel ── */
 .tekenpaneel-stage {
-  padding: 18px; min-height: 150px; display: flex; flex-direction: column; align-items: stretch;
+  padding: var(--space-4); min-height: 150px; display: flex; flex-direction: column; align-items: stretch;
   justify-content: center; overflow-x: auto;
 }
 .tekenpaneel-stage svg { width: 100%; height: auto; max-width: 100%; display: block; }
 
 /* ── Bestelcode ── */
-.bestelcode-rij { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bestelcode-rij { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 code.bestelcode {
   /* v1.45: afbreken bij een streepje of spatie, niet midden in een code. */
   flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: normal;
-  font-family: 'Barlow Condensed', Fugue, monospace; font-size: 1rem; font-weight: 700;
-  color: var(--motion); background: var(--offwhite); border: 1px solid var(--rand);
-  border-radius: 5px; padding: 8px 10px; display: block;
+  font-family: Consolas, monospace; font-size: 16px; line-height: 24px; font-weight: 600;
+  color: var(--motion); background: var(--surface); border: 2px solid var(--robotics);
+  border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); display: block;
 }
 .badge-aanvraag {
-  display: inline-block; margin-top: 8px; font-size: .72rem; font-weight: 700;
-  letter-spacing: .05em; text-transform: uppercase; color: var(--linear);
-  background: #fde8f2; border: 1px solid #f0b8d8; border-radius: 4px; padding: 3px 8px;
+  display: inline-block; margin-top: var(--space-2); font-size: 13px; line-height: 20px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--linear);
+  background: var(--linear-tint); border-radius: var(--radius-sm); padding: 2px 10px;
 }
 
 /* ── Regels met resultaten ── */
-.regel { margin: 0 0 8px; font-size: .88rem; line-height: 1.5; }
+.regel { margin: 0 0 var(--space-2); font-size: 15px; line-height: 23px; color: var(--ink); }
 .regel:last-child { margin-bottom: 0; }
-.regel .icoon-ok { color: var(--goed); font-weight: 700; margin-right: 4px; }
-.regel .icoon-fout { color: var(--linear); font-weight: 700; margin-right: 4px; }
-.toelichting { font-size: .78rem; color: var(--gedempt); margin: 10px 0 0; line-height: 1.55; }
+.regel .icoon-ok { color: var(--success); font-weight: 600; margin-right: 4px; }
+.regel .icoon-fout { color: var(--error); font-weight: 600; margin-right: 4px; }
+.toelichting { font: var(--text-caption); color: var(--ink-muted); margin: var(--space-3) 0 0; }
 
-/* ── Meldingen ── */
-.melding { border-radius: 6px; padding: 12px 14px; font-size: .86rem; line-height: 1.55; margin: 0; }
+/* ── Meldingen (kleuren van mca-alert) ── */
+.melding { border-radius: var(--radius-md); padding: 14px var(--space-4); font-size: 15px; line-height: 1.5; margin: 0; }
 /* De letterlijk overgenomen zelfremmingsteksten (spec 4.4) bestaan uit
    alinea's en een opsomming; pre-line laat die regeleindes staan. */
 .melding.meerregelig, .wiz-alert-tekst { white-space: pre-line; }
-.melding.fout { background: #fde8ea; border: 1.5px solid #f0b8be; color: #7a1a2a; }
-.melding.kritiek { background: #fff4e5; border: 1.5px solid #f0c898; color: #7a4a00; }
-
-/* ── Knoppen: extra varianten voor het wizardscherm ── */
-.knop-ghost { background: transparent; color: var(--gedempt); border-color: var(--rand); }
-.knop-ghost:hover { border-color: var(--motion); color: var(--motion); }
-.knop:disabled { opacity: .45; cursor: not-allowed; }
-.knop:disabled:hover { background: inherit; }
+.melding.fout { background: var(--error-tint); color: var(--error); }
+.melding.kritiek { background: var(--warning-tint); color: var(--warning); }
 
 /* ── Wizard (taak 10) ──────────────────────────────────────────────────
    Los van de configurator-kaarten hierboven: één vraag per scherm, met een
@@ -293,231 +467,228 @@ code.bestelcode {
    .knop, .toelichting, .melding, .bestelcode-rij) zodat beide schermen
    visueel bij elkaar horen. */
 #wizardView { width: 100%; }
-.wiz-inner { max-width: 1240px; margin: 0 auto; padding: 26px 18px 60px; width: 100%; }
+.wiz-inner { max-width: var(--container); margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-8); width: 100%; }
 
 .wiz-progress-label {
-  display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: .8rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .06em; color: var(--gedempt);
+  display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2);
+  font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-muted);
 }
 .wiz-progress-label strong { color: var(--motion); }
-.wiz-progress-bar { height: 6px; background: var(--offwhite); border-radius: 4px; overflow: hidden; border: 1px solid var(--rand); }
+.wiz-progress-bar { height: 6px; background: var(--surface-muted); border-radius: var(--radius-sm); overflow: hidden; }
 /* FB-012 (v1.60): per stap een knop, zodat de klant na het resultaat (of
    vanuit de configurator) direct naar een eerdere stap springt. */
 /* FB-015 (v1.64): overzicht van de antwoorden op het resultaatscherm. */
-.wiz-overzicht { margin-top: 18px; }
-.wiz-overzicht-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px 22px; }
-.wiz-overzicht-kop { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--motion); }
-.wiz-overzicht-wijzig { padding: 3px 10px; font-size: .74rem; }
-.wiz-overzicht-stap dl { margin: 0; font-size: .84rem; }
-.wiz-overzicht-stap dt { color: var(--gedempt); margin-top: 4px; }
-.wiz-overzicht-stap dd { margin: 0 0 0 0; font-weight: 600; }
-.wiz-stapnav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.wiz-overzicht { margin-top: var(--space-4); }
+.wiz-overzicht-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4) var(--space-5); }
+.wiz-overzicht-kop { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: 6px; color: var(--motion); }
+.wiz-overzicht-wijzig { min-height: 32px; padding: 0 var(--space-3); font-size: 14px; }
+.wiz-overzicht-stap dl { margin: 0; font-size: 14px; line-height: 20px; }
+.wiz-overzicht-stap dt { color: var(--ink-muted); margin-top: 4px; }
+.wiz-overzicht-stap dd { margin: 0; font-weight: 600; color: var(--ink); }
+.wiz-stapnav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-3); }
 .wiz-stapknop {
-  font: inherit; font-size: .78rem; padding: 4px 10px; border-radius: 14px; cursor: pointer;
-  border: 1px solid var(--rand); background: var(--oppervlak); color: var(--motion);
+  font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; padding: 4px var(--space-3); border-radius: var(--radius-sm); cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-card); color: var(--motion); box-shadow: var(--shadow-card);
 }
 .wiz-stapknop:hover:not(:disabled) { border-color: var(--motion); }
-.wiz-stapknop[aria-current="step"] { background: var(--motion); border-color: var(--motion); color: #fff; font-weight: 600; }
-.wiz-stapknop:disabled { cursor: default; color: var(--gedempt); opacity: .6; }
-.wiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--motion), var(--linear)); transition: width .3s ease; border-radius: 4px; }
+.wiz-stapknop[aria-current="step"] { background: var(--motion); border-color: var(--motion); color: var(--on-dark); }
+.wiz-stapknop:disabled { cursor: default; color: var(--ink-muted); background: var(--surface-muted); box-shadow: none; }
+.wiz-progress-fill { height: 100%; background: var(--motion); transition: width .3s ease; border-radius: var(--radius-sm); }
 
+/* het label boven de vraag: de eyebrow uit het ontwerpsysteem */
 .wiz-eyebrow {
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: .8rem; font-weight: 700; color: var(--linear);
-  text-transform: uppercase; letter-spacing: .1em; margin: 26px 0 8px; display: flex; align-items: center; gap: 8px;
+  font-size: 14px; line-height: 20px; font-weight: 600; color: var(--linear);
+  text-transform: uppercase; letter-spacing: .14em; margin: var(--space-5) 0 var(--space-2); display: flex; align-items: center; gap: var(--space-2);
 }
-.wiz-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--linear); flex: none; }
-.wiz-title { font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--motion); margin: 0 0 6px; line-height: 1.2; }
-.wiz-desc { color: var(--gedempt); font-size: .92rem; margin-bottom: 22px; line-height: 1.6; max-width: 64ch; }
+.wiz-eyebrow .dot { display: none; }
+.wiz-title { font: var(--text-h3); color: var(--ink-heading); margin: 0 0 6px; }
+.wiz-desc { color: var(--ink-secondary); font-size: 15px; line-height: 23px; margin-bottom: var(--space-5); max-width: 70ch; }
 
-.wiz-qgroup { margin-bottom: 24px; }
-.wiz-groep { font-family: Fugue, 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--motion); margin: 8px 0 12px; }
-.wiz-qlabel { font-family: Fugue, 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1rem; color: var(--motion); margin-bottom: 12px; display: block; }
-.wiz-qhint { font-size: .78rem; color: var(--gedempt); margin-top: 6px; }
+.wiz-qgroup { margin-bottom: var(--space-5); }
+.wiz-groep { font: var(--text-h4); color: var(--ink-heading); margin: var(--space-2) 0 var(--space-3); }
+.wiz-qlabel { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--motion); margin-bottom: var(--space-3); display: block; }
+.wiz-qhint { font: var(--text-caption); color: var(--ink-muted); margin-top: 6px; }
 /* v1.57: legenda bij f_w, en de bevestigknop bij de snelheid. */
-.fw-legenda { border-collapse: collapse; font-size: .78rem; margin-top: 8px; color: var(--gedempt); }
+.fw-legenda { border-collapse: collapse; font: var(--text-caption); margin-top: var(--space-2); color: var(--ink-muted); }
 .fw-legenda caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
-.fw-legenda td { padding: 2px 14px 2px 0; border-bottom: 1px solid var(--rand); }
+.fw-legenda td { padding: 2px 14px 2px 0; border-bottom: 1px solid var(--border); }
 .fw-legenda td:last-child { text-align: right; white-space: nowrap; }
-.wiz-invoer-rij { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.wiz-bevestigd { font-size: .78rem; color: var(--goed); margin-top: 6px; }
+.wiz-invoer-rij { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.wiz-bevestigd { font: var(--text-caption); color: var(--success); margin-top: 6px; }
+/* invoervelden in de wizard: mca-input (48 px hoog) */
 .wiz-qgroup input[type=number], .wiz-qgroup input[type=text] {
-  width: 100%; max-width: 320px; padding: 10px 13px; border: 1.5px solid var(--rand); border-radius: 6px;
-  font-family: Fugue, Barlow, sans-serif; font-size: .92rem; color: var(--motion); background: var(--offwhite);
+  width: 100%; max-width: 320px; height: 48px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: 16px; color: var(--ink); background: var(--surface-card);
 }
-.wiz-qgroup input:focus { outline: none; border-color: var(--linear); background: #fff; }
+.wiz-qgroup input:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--motion); }
 /* v1.37 (FB-003): schuifbalk voor de bedrijfsuren, met de waarde ernaast. */
 .wiz-schuif { display: flex; align-items: center; gap: 14px; }
-.wiz-schuif input[type=range] { flex: 1; accent-color: var(--linear); min-width: 0; }
-.wiz-schuif input[type=range]:disabled { opacity: .45; }
+.wiz-schuif input[type=range] { flex: 1; accent-color: var(--motion); min-width: 0; }
+.wiz-schuif input[type=range]:disabled { cursor: not-allowed; }
 .wiz-schuif output { min-width: 92px; font-weight: 600; color: var(--motion); text-align: right; }
-.wiz-onbekend { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-weight: 600; cursor: pointer; }
-.wiz-onbekend input { width: 18px; height: 18px; accent-color: var(--linear); }
+.wiz-onbekend { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--space-4); font-weight: 600; color: var(--motion); cursor: pointer; }
+.wiz-onbekend input { width: 20px; height: 20px; accent-color: var(--motion); }
 
-.wiz-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 640px) { .wiz-opt-grid { grid-template-columns: 1fr; } }
+.wiz-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+@media (max-width: 639px) { .wiz-opt-grid { grid-template-columns: 1fr; } }
 
+/* keuzekaart: gekozen heeft een rand in motion */
 .wiz-opt {
-  display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px; border: 1.5px solid var(--rand);
-  border-radius: 8px; background: var(--oppervlak); cursor: pointer; transition: all .15s;
+  display: flex; align-items: flex-start; gap: var(--space-3); padding: 14px var(--space-4); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg); background: var(--surface-card); cursor: pointer; transition: border-color .15s, box-shadow .15s;
 }
-.wiz-opt:hover { border-color: var(--robotics); }
-.wiz-opt:focus-visible { outline: 2px solid var(--linear); outline-offset: 2px; }
-.wiz-opt.geselecteerd { border-color: var(--linear); background: #fde8f2; box-shadow: 0 0 0 1px var(--linear) inset; }
+.wiz-opt:hover { border-color: var(--motion); box-shadow: var(--shadow-card-hover); }
+.wiz-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wiz-opt.geselecteerd { border-color: var(--motion); background: var(--surface); box-shadow: 0 0 0 1px var(--motion); }
 .wiz-radio {
-  width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--rand); flex: none; margin-top: 2px;
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-strong); flex: none; margin-top: 2px;
   display: flex; align-items: center; justify-content: center;
 }
-.wiz-opt.geselecteerd .wiz-radio { border-color: var(--linear); }
-.wiz-opt.geselecteerd .wiz-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--linear); }
+.wiz-opt.geselecteerd .wiz-radio { border-color: var(--motion); }
+.wiz-opt.geselecteerd .wiz-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--motion); }
 .wiz-opt-tekst { flex: 1; min-width: 0; }
-.wiz-opt-titel { font-weight: 600; font-size: .9rem; color: var(--motion); }
-.wiz-opt-hint { font-size: .78rem; color: var(--gedempt); margin-top: 2px; line-height: 1.4; }
+.wiz-opt-titel { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--motion); }
+.wiz-opt-hint { font: var(--text-caption); color: var(--ink-muted); margin-top: 2px; }
 /* v1.31: renders bij keuzes, zodat de klant herkent wat hij kiest. */
 .wiz-opt-afb { width: 150px; height: 96px; object-fit: contain; flex: none; align-self: center; }
 @media (max-width: 860px) { .wiz-opt-afb { width: 110px; height: 76px; } }
 @media (max-width: 400px) { .wiz-opt-afb { width: 84px; height: 60px; } }
-.passend-afb { display: block; width: 100%; height: 110px; object-fit: contain; margin: 0 0 10px; }
-.veld-afb { display: block; max-width: 100%; width: 160px; height: 100px; object-fit: contain; margin-top: 8px; }
+.passend-afb { display: block; width: 100%; height: 110px; object-fit: contain; margin: 0 0 var(--space-3); }
+.veld-afb { display: block; max-width: 100%; width: 160px; height: 100px; object-fit: contain; margin-top: var(--space-2); }
 .veld-afb[hidden] { display: none; }
 
-.wiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; gap: 12px; }
+.wiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-6); gap: var(--space-3); }
 
-.wiz-vergelijking-wrap { overflow-x: auto; margin: 8px 0 26px; }
-.wiz-vergelijking { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .84rem; }
-.wiz-vergelijking th, .wiz-vergelijking td { border: 1px solid var(--rand); padding: 8px 10px; text-align: left; vertical-align: top; }
-.wiz-vergelijking th {
-  background: var(--motion); color: #fff; font-family: Fugue, 'Barlow Condensed', sans-serif;
-  text-transform: uppercase; letter-spacing: .04em; font-size: .74rem;
-}
+.wiz-vergelijking-wrap { overflow-x: auto; margin: var(--space-2) 0 var(--space-5); border-radius: var(--radius-sm); }
+.wiz-vergelijking { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 20px; background: var(--surface-card); }
+.wiz-vergelijking th, .wiz-vergelijking td { border-bottom: 1px solid var(--border); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
+.wiz-vergelijking th { background: var(--motion); color: var(--on-dark); font-weight: 600; }
+.wiz-vergelijking td { color: var(--ink); }
 .wiz-vergelijking td:first-child { font-weight: 600; color: var(--motion); white-space: nowrap; }
 
-.wiz-alert {
-  display: flex; gap: 10px; padding: 13px 15px; border-radius: 8px; font-size: .87rem; line-height: 1.6;
-  background: #fff4e5; border-left: 4px solid var(--waarschuwing); color: #7a4a00; margin-bottom: 16px;
-}
-.wiz-alert.kritiek { background: #fde8ea; border-color: var(--linear); color: #7a1a2a; }
-.wiz-alert.info { background: #eef1fb; border-color: var(--robotics); color: var(--motion); }
-.wiz-alert .wiz-alert-icoon { flex-shrink: 0; font-size: 1.05rem; }
+/* meldingen in de wizard: mca-alert met een lijnicoon */
+.wiz-alert { margin-bottom: var(--space-4); }
+.wiz-alert .wiz-alert-icoon { flex: none; display: flex; }
+.wiz-alert .wiz-alert-icoon svg { width: 20px; height: 20px; margin-top: 1px; }
 /* FB-016 (v1.65): een melding die de route verandert valt meer op. */
-.wiz-alert.opvallend {
-  background: #fde8f1; border: 2px solid var(--linear); border-left-width: 6px; color: var(--motion);
-  font-size: .95rem; padding: 16px 18px; box-shadow: 0 2px 10px rgba(190,0,104,.15);
-}
-.wiz-alert.opvallend .wiz-alert-icoon { font-size: 1.4rem; color: var(--linear); }
-.wiz-alert-titel { display: block; font-weight: 700; color: var(--linear); margin-bottom: 4px; }
+.wiz-alert.opvallend { border: 2px solid var(--linear); font-size: 16px; padding: var(--space-4); }
+.wiz-alert.opvallend .wiz-alert-icoon svg { width: 24px; height: 24px; color: var(--linear); }
+.wiz-alert-titel { display: block; font-weight: 600; margin-bottom: 2px; }
+.wiz-alert.opvallend .wiz-alert-titel { color: var(--linear); }
 
-.wiz-resultaat .kaart { margin-bottom: 16px; }
-.wiz-resultaat-tabel { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
-.wiz-resultaat-tabel td { padding: 9px 4px; border-bottom: 1px solid var(--rand); font-size: .88rem; }
+.wiz-resultaat .kaart { margin-bottom: var(--space-4); }
+/* resultaattabel: opmaak van mca-specs */
+.wiz-resultaat-tabel { width: 100%; border-collapse: collapse; margin-bottom: var(--space-2); font-size: 15px; }
+.wiz-resultaat-tabel td { padding: 10px 0; border-bottom: 1px solid var(--robotics); }
 .wiz-resultaat-tabel tr:last-child td { border-bottom: none; }
-.wiz-resultaat-tabel td:first-child { color: var(--gedempt); font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; width: 46%; }
-.wiz-resultaat-tabel td:last-child { font-weight: 600; color: var(--motion); text-align: right; }
+.wiz-resultaat-tabel td:first-child { color: var(--ink); width: 46%; }
+.wiz-resultaat-tabel td:last-child { font-weight: 600; color: var(--motion); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ── Offertevenster (taak 12) ────────────────────────────────────────────
    [hidden] wint hierboven altijd (zie de opmerking bij die regel), dus het
    venster wisselt via het hidden-attribuut, niet via een eigen show-klasse:
    dat is hetzelfde idioom als elke andere kaart/melding in deze tool. */
 .offerte-modal-bg {
-  position: fixed; inset: 0; background: rgba(12,44,101,.45);
+  position: fixed; inset: 0; background: rgba(12, 44, 101, .45);   /* motion, doorzichtig: het scherm erachter blijft zichtbaar */
   display: flex; align-items: center; justify-content: center;
-  padding: 18px; z-index: 200;
+  padding: var(--space-4); z-index: 1000;
 }
 .offerte-modal {
-  background: var(--oppervlak); border-radius: 8px; width: 620px; max-width: 100%;
-  max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 70px rgba(12,44,101,.35);
+  background: var(--surface-card); border-radius: var(--radius-lg); width: 620px; max-width: 100%;
+  max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-float);
 }
 .offerte-modal-kop {
-  background: var(--motion); color: #fff; padding: 12px 18px;
-  border-bottom: 3px solid var(--linear); position: sticky; top: 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: .95rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .05em;
+  background: var(--motion); color: var(--on-dark); padding: var(--space-3) var(--space-4);
+  position: sticky; top: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  font-size: 20px; line-height: 26px; font-weight: 600;
 }
 .offerte-modal-sluit {
-  background: none; border: none; color: rgba(255,255,255,.75); font-size: 1.1rem;
+  background: none; border: none; color: var(--on-dark-muted); font-size: 18px;
   line-height: 1; cursor: pointer; padding: 2px 4px;
 }
-.offerte-modal-sluit:hover { color: #fff; }
-.offerte-modal-body { padding: 18px; }
+.offerte-modal-sluit:hover { color: var(--on-dark); }
+.offerte-modal-body { padding: var(--space-4); }
 .offerte-modal-label {
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: .72rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .09em; color: var(--gedempt);
-  margin: 18px 0 8px;
+  font-size: 14px; line-height: 20px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--linear);
+  margin: var(--space-4) 0 var(--space-2);
 }
 .offerte-modal-label:first-child { margin-top: 0; }
 .offerte-preview {
-  background: var(--offwhite); border: 1.5px solid var(--rand); border-radius: 6px;
-  padding: 12px 14px; font-family: 'Barlow Condensed', Fugue, monospace; font-size: .78rem;
-  line-height: 1.6; color: var(--motion); max-height: 260px; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: var(--space-3) 14px; font-family: Consolas, monospace; font-size: 13px;
+  line-height: 1.6; color: var(--ink); max-height: 260px; overflow-y: auto;
   white-space: pre-wrap; word-break: break-word; margin: 0;
 }
-.offerte-tekening-rij input[type=file] { font-size: .82rem; max-width: 100%; }
-.offerte-lengte-waarschuwing { margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.offerte-tekening-rij input[type=file] { font-size: 14px; max-width: 100%; }
+.offerte-lengte-waarschuwing { margin: var(--space-3) 0 0; display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
 .offerte-lengte-waarschuwing p { margin: 0; }
-.offerte-tekening-hint { font-size: .78rem; color: var(--gedempt); margin: 8px 0 0; line-height: 1.5; }
-.offerte-contact-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 520px) { .offerte-contact-raster { grid-template-columns: 1fr; } }
+.offerte-tekening-hint { font: var(--text-caption); color: var(--ink-muted); margin: var(--space-2) 0 0; }
+.offerte-contact-raster { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+@media (max-width: 639px) { .offerte-contact-raster { grid-template-columns: 1fr; } }
 .offerte-contact-raster .veld-breed { grid-column: 1 / -1; }
 .offerte-contact-raster textarea {
-  width: 100%; max-width: 100%; min-height: 70px; resize: vertical; padding: 7px 10px;
-  border: 1.5px solid var(--rand); border-radius: 5px; font-family: Fugue, Barlow, sans-serif;
-  font-size: .89rem; color: var(--motion); background: var(--offwhite);
+  width: 100%; max-width: 100%; min-height: 72px; resize: vertical; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-family: var(--font-sans);
+  font-size: 15px; line-height: 1.5; color: var(--ink); background: var(--surface-card);
 }
-.offerte-contact-raster textarea:focus { outline: none; border-color: var(--linear); background: #fff; }
+.offerte-contact-raster textarea:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--motion); }
 /* v1.46 (review B12): de knoppen blijven onderin het venster zichtbaar. */
-.offerte-modal-voet { padding: 14px 18px; display: flex; justify-content: flex-end; gap: 10px;
-  position: sticky; bottom: 0; background: var(--oppervlak); border-top: 1px solid var(--rand); }
+.offerte-modal-voet { padding: 14px var(--space-4); display: flex; justify-content: flex-end; gap: var(--space-3);
+  position: sticky; bottom: 0; background: var(--surface-card); border-top: 1px solid var(--border); }
 
 /* ── Zelftest (taak 13) ───────────────────────────────────────────────
    Eigen, op zichzelf staand scherm — geen kaart/raster van de configurator
    of de wizard, want dit scherm vervangt de tool volledig zolang
    ?zelftest in de URL staat (zie het zelftest-blok onderaan). */
-#zelftestView { max-width: 1240px; margin: 0 auto; padding: 26px 18px 60px; width: 100%; }
-.zelftest-kop {
-  font-family: Fugue, 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700;
-  color: var(--motion); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em;
+#zelftestView { max-width: var(--container); margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-8); width: 100%; }
+.zelftest-kop { font: var(--text-h3); color: var(--ink-heading); margin: 0 0 6px; }
+.zelftest-toelichting { color: var(--ink-secondary); font-size: 15px; margin: 0 0 var(--space-5); line-height: 1.6; max-width: 72ch; }
+.zelftest-tabel-wrap { overflow-x: auto; margin-bottom: var(--space-4); }
+.zelftest-tabel { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; background: var(--surface-card); color: var(--ink); }
+.zelftest-tabel th, .zelftest-tabel td { border-bottom: 1px solid var(--border); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
+.zelftest-tabel th { background: var(--motion); color: var(--on-dark); font-weight: 600; }
+.zelftest-tabel td:first-child { font-family: Consolas, monospace; font-size: 13px; white-space: nowrap; }
+.zelftest-tabel td:last-child { text-align: center; font-weight: 600; width: 1%; white-space: nowrap; }
+.zelftest-rij-goed td:last-child { color: var(--success); }
+.zelftest-rij-fout { background: var(--error-tint); }
+.zelftest-rij-fout td:last-child { color: var(--error); }
+.zelftest-totaal { font-size: 16px; font-weight: 600; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); margin: 0; }
+.zelftest-totaal.zelftest-alles-goed { background: var(--success-tint); color: var(--success); }
+.zelftest-totaal.zelftest-heeft-fouten { background: var(--error-tint); color: var(--error); }
+
+@media print {
+  .topbar .topbar-rechts, .wiz-nav, .wiz-stapnav { display: none; }
+  .topbar { position: static; }
+  body { background: var(--surface-card); }
+  .kaart { box-shadow: none; }
 }
-.zelftest-toelichting { color: var(--gedempt); font-size: .9rem; margin: 0 0 20px; line-height: 1.6; max-width: 72ch; }
-.zelftest-tabel-wrap { overflow-x: auto; margin-bottom: 16px; }
-.zelftest-tabel { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .85rem; background: var(--oppervlak); }
-.zelftest-tabel th, .zelftest-tabel td { border: 1px solid var(--rand); padding: 9px 12px; text-align: left; vertical-align: top; }
-.zelftest-tabel th {
-  background: var(--motion); color: #fff; font-family: Fugue, 'Barlow Condensed', sans-serif;
-  text-transform: uppercase; letter-spacing: .04em; font-size: .72rem;
-}
-.zelftest-tabel td:first-child { font-family: 'Barlow Condensed', Fugue, monospace; font-size: .78rem; white-space: nowrap; }
-.zelftest-tabel td:last-child { text-align: center; font-weight: 700; width: 1%; white-space: nowrap; }
-.zelftest-rij-goed td:last-child { color: var(--goed); }
-.zelftest-rij-fout { background: #fde8ea; }
-.zelftest-rij-fout td:last-child { color: #7a1a2a; }
-.zelftest-totaal { font-size: .95rem; font-weight: 700; padding: 12px 16px; border-radius: 6px; margin: 0; }
-.zelftest-totaal.zelftest-alles-goed { background: #e5f3ec; color: var(--goed); }
-.zelftest-totaal.zelftest-heeft-fouten { background: #fde8ea; color: #7a1a2a; }
 </style>
 </head>
-<body>
+<body class="mca">
 
 <main id="app">
 
 <header class="topbar">
   <div class="merk">
-    <div class="logo">MCA <span class="accent">linear</span> motion <span class="dim">robotics</span></div>
-    <div class="scheiding"></div>
-    <div class="titel" id="schermTitel">Spindel voorselectie</div>
-    <div class="versie" id="toolVersie">v1.69 · 24-11-2026</div>
+    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAuNzIgMTM0LjE2IiB3aWR0aD0iMzAwLjcyIiBoZWlnaHQ9IjEzNC4xNiI+CjxwYXRoIGQ9Ik01Ni4yMDIgMTQuMjY5QzMyLjM4OCAwLjYwNiAxMS44MDkgNy43NjQgMTAuMjM2IDMwLjI2NUM4LjY3MCA1Mi43NjIgMjcuOTY0IDg2LjYwNyA1MC4yNjUgOTkuNDAyQzUwLjI2NSA5OS40MDIgNTAuMTk4IDEwMC4yNzAgNTAuMTk4IDEwMC4yNzBDMjMuNzQzIDg1LjA4OCAwLjI4NiA1MC41NTQgMi4wMjkgMjUuNTUxQzMuNzcyIDAuNTU1IDMwLjA1NCAtNS40NDEgNTYuNTE3IDkuNzQwQzU2LjUxNyA5Ljc0MCA1Ni4yMDIgMTQuMjY5IDU2LjIwMiAxNC4yNjlaIiBmaWxsPSIjMDAyRTY3Ij48L3BhdGg+CjxwYXRoIGQ9Ik01MS43NTAgNzguMTMzQzYzLjY2MSA4NC45NjIgNzMuOTUwIDgxLjM4NCA3NC43MzMgNzAuMTMxQzc1LjUyMCA1OC44NzkgNjUuODc0IDQxLjk1MiA1NC43MjEgMzUuNTU4QzU0LjcyMSAzNS41NTggNTQuNzQ3IDM1LjEyMyA1NC43NDcgMzUuMTIzQzY3Ljk4MCA0Mi43MTMgNzkuNzE1IDU5Ljk4MyA3OC44NDMgNzIuNDgyQzc3Ljk2NyA4NC45ODMgNjQuODI3IDg3Ljk4OCA1MS41OTIgODAuMzk1QzUxLjU5MiA4MC4zOTUgNTEuNzUwIDc4LjEzMyA1MS43NTAgNzguMTMzWiIgZmlsbD0iIzAwMkU2NyI+PC9wYXRoPgo8cGF0aCBkPSJNODUuNDIzIDE2Ljc1MUM4NS40MjMgMTYuNzUxIDk0LjgzNiAxNi43NTEgOTQuODM2IDE2Ljc1MUM5NC44MzYgMTYuNzUxIDk4LjYyNyAzMS4xNDYgOTguNjI3IDMxLjE0NkM5OS4wMjAgMzIuNjk5IDk5LjE5NSAzMy4yMTUgOTkuNTQzIDM0Ljc2NUM5OS43MTggMzUuNDc0IDEwMC4zNzIgMzguNDgxIDEwMC41MDUgMzkuMDk1QzEwMC41MDUgMzkuMDk1IDEwMC43MjAgMzkuMDk1IDEwMC43MjAgMzkuMDk1QzEwMS4yMDAgMzYuMjI0IDEwMS42ODAgMzQuMDYyIDEwMi40NjQgMzEuMDA4QzEwMi40NjQgMzEuMDA4IDEwNi4yMTMgMTYuNzUxIDEwNi4yMTMgMTYuNzUxQzEwNi4yMTMgMTYuNzUxIDExNS42NzAgMTYuNzUxIDExNS42NzAgMTYuNzUxQzExNS42NzAgMTYuNzUxIDExNS42NzAgNTEuMjc0IDExNS42NzAgNTEuMjc0QzExNS42NzAgNTEuMjc0IDEwOS41MjMgNTEuMjc0IDEwOS41MjMgNTEuMjc0QzEwOS41MjMgNTEuMjc0IDEwOS41MjMgMzIuNjk5IDEwOS41MjMgMzIuNjk5QzEwOS41MjMgMzAuMjQ5IDEwOS43MDAgMjYuMTU4IDEwOS44MzAgMjIuODY3QzEwOS44MzAgMjIuODY3IDEwOS42NTYgMjIuODY3IDEwOS42NTYgMjIuODY3QzEwOS42NTYgMjIuODY3IDEwMy4wMzAgNTEuMjc0IDEwMy4wMzAgNTEuMjc0QzEwMy4wMzAgNTEuMjc0IDk4LjE5NCA1MS4yNzQgOTguMTk0IDUxLjI3NEM5OC4xOTQgNTEuMjc0IDkxLjM5MiAyMi44NjcgOTEuMzkyIDIyLjg2N0M5MS4zOTIgMjIuODY3IDkxLjE3NiAyMi44NjcgOTEuMTc2IDIyLjg2N0M5MS4yMjEgMjQuNDY2IDkxLjQ4MCAzMS40NzMgOTEuNDgwIDMyLjkzMUM5MS40ODAgMzIuOTMxIDkxLjQ4MCA1MS4yNzQgOTEuNDgwIDUxLjI3NEM5MS40ODAgNTEuMjc0IDg1LjQyMyA1MS4yNzQgODUuNDIzIDUxLjI3NEM4NS40MjMgNTEuMjc0IDg1LjQyMyAxNi43NTEgODUuNDIzIDE2Ljc1MVoiIGZpbGw9IiMwMDJFNjciPjwvcGF0aD4KPHBhdGggZD0iTTEyMy41MTkgMjguMzY5QzEyMy41MTkgMjAuNDY1IDEyNy40MzkgMTUuOTk4IDEzNC44OTQgMTUuOTk4QzEzNi44MTQgMTUuOTk4IDEzOS42ODcgMTYuNDI1IDE0MS45MTIgMTguMzA1QzE0NC43ODkgMjAuNzUyIDE0NS4xMzcgMjQuOTgwIDE0NS4yMjQgMjcuNzYwQzE0NS4yMjQgMjcuNzYwIDEzOC4yMTAgMjcuNzYwIDEzOC4yMTAgMjcuNzYwQzEzOC4xNjYgMjYuMDY2IDEzOC4wNzcgMjIuMzAzIDEzNC41OTMgMjIuMzAzQzEzMy43MTggMjIuMzAzIDEzMi42MzEgMjIuNjc5IDEzMS45MzIgMjMuMzg1QzEzMC43OTggMjQuNTEzIDEzMC43NTUgMjYuMjA4IDEzMC43NTUgMjcuMTQ0QzEzMC43NTUgMjcuMTQ0IDEzMC43NTUgNDAuMjY5IDEzMC43NTUgNDAuMjY5QzEzMC43NTUgNDIuMTU2IDEzMC43NTUgNDUuNzcxIDEzNC42MzYgNDUuNzcxQzEzNy41MTQgNDUuNzcxIDEzOC4zODIgNDMuMjM4IDEzOC4zODIgMzkuNTE3QzEzOC4zODIgMzkuNTE3IDE0NS40NDIgMzkuNTE3IDE0NS40NDIgMzkuNTE3QzE0NS4zOTkgNDIuMDExIDE0NS4zNTYgNDIuMjk1IDE0NS4xMzcgNDMuNzUzQzE0NC44NzUgNDUuMTE4IDE0NC40NDEgNDcuNjEzIDE0MS43NzkgNDkuOTE1QzEzOS41MTYgNTEuODg4IDEzNi4yMDQgNTIuMjE4IDEzNC44MDkgNTIuMjE4QzEzMS4xMDMgNTIuMjE4IDEyOC41MzQgNTEuMjc0IDEyNi41MjggNDkuMTYzQzEyNS4yMjMgNDcuNzk4IDEyMy41MTkgNDUuODI1IDEyMy41MTkgMzguNzY1QzEyMy41MTkgMzguNzY1IDEyMy41MTkgMjguMzY5IDEyMy41MTkgMjguMzY5WiIgZmlsbD0iIzAwMkU2NyI+PC9wYXRoPgo8cGF0aCBkPSJNMTYyLjY2NiAyMi45MTZDMTYyLjY2NiAyMi45MTYgMTYyLjQ5OCAyMi45MTYgMTYyLjQ5OCAyMi45MTZDMTYyLjQ5OCAyMi45MTYgMTU5LjAxMSAzOC41MzUgMTU5LjAxMSAzOC41MzVDMTU5LjAxMSAzOC41MzUgMTY2LjIwMCAzOC41MzUgMTY2LjIwMCAzOC41MzVDMTY2LjIwMCAzOC41MzUgMTYyLjY2NiAyMi45MTYgMTYyLjY2NiAyMi45MTZaTTE2Ni44MTMgMTYuNzUxQzE2Ni44MTMgMTYuNzUxIDE3Ni4wNDggNTEuMjc0IDE3Ni4wNDggNTEuMjc0QzE3Ni4wNDggNTEuMjc0IDE2OS4yMDcgNTEuMjc0IDE2OS4yMDcgNTEuMjc0QzE2OS4yMDcgNTEuMjc0IDE2Ny41OTIgNDQuNDEzIDE2Ny41OTIgNDQuNDEzQzE2Ny41OTIgNDQuNDEzIDE1Ny43ODcgNDQuNDEzIDE1Ny43ODcgNDQuNDEzQzE1Ny43ODcgNDQuNDEzIDE1Ni4xMzAgNTEuMjc0IDE1Ni4xMzAgNTEuMjc0QzE1Ni4xMzAgNTEuMjc0IDE0OS4yODggNTEuMjc0IDE0OS4yODggNTEuMjc0QzE0OS4yODggNTEuMjc0IDE1OC4zMTEgMTYuNzUxIDE1OC4zMTEgMTYuNzUxQzE1OC4zMTEgMTYuNzUxIDE2Ni44MTMgMTYuNzUxIDE2Ni44MTMgMTYuNzUxWiIgZmlsbD0iIzAwMkU2NyI+PC9wYXRoPgo8cGF0aCBkPSJNODcuODE5IDgxLjk2N0M4Ny44MTkgODEuOTY3IDg4LjA3NiA4NC4yODIgODguMDc2IDg0LjI4MkM4OC4wNzYgODQuMjgyIDg1LjUwNCA4NC4yODIgODUuNTA0IDg0LjI4MkM4NS41MDQgODQuMjgyIDg1LjI0NyA4MS45NjcgODUuMjQ3IDgxLjk2N0M4NS4yNDcgODEuOTY3IDg1LjI0NyA2NC43MjggODUuMjQ3IDY0LjcyOEM4NS4yNDcgNjQuNzI4IDg3LjgxOSA2NC43MjggODcuODE5IDY0LjcyOEM4Ny44MTkgNjQuNzI4IDg3LjgxOSA4MS45NjcgODcuODE5IDgxLjk2N1oiIGZpbGw9IiNCQzAwNjciPjwvcGF0aD4KPHBhdGggZD0iTTg5LjkwMiA3Mi4xOTBDODkuOTAyIDcyLjE5MCA5Mi40MjUgNzIuMTkwIDkyLjQyNSA3Mi4xOTBDOTIuNDI1IDcyLjE5MCA5Mi40MjUgODQuMjgyIDkyLjQyNSA4NC4yODJDOTIuNDI1IDg0LjI4MiA4OS45MDIgODQuMjgyIDg5LjkwMiA4NC4yODJDODkuOTAyIDg0LjI4MiA4OS45MDIgNzIuMTkwIDg5LjkwMiA3Mi4xOTBaTTg5Ljg3NyA2Ny4wNDRDODkuODc3IDY3LjA0NCA5Mi40NDkgNjcuMDQ0IDkyLjQ0OSA2Ny4wNDRDOTIuNDQ5IDY3LjA0NCA5Mi40NDkgNjkuODc0IDkyLjQ0OSA2OS44NzRDOTIuNDQ5IDY5Ljg3NCA4OS44NzcgNjkuODc0IDg5Ljg3NyA2OS44NzRDODkuODc3IDY5Ljg3NCA4OS44NzcgNjcuMDQ0IDg5Ljg3NyA2Ny4wNDRaIiBmaWxsPSIjQkMwMDY3Ij48L3BhdGg+CjxwYXRoIGQ9Ik05NC41MDUgNzIuMTkwQzk0LjUwNSA3Mi4xOTAgOTYuODIxIDcyLjE5MCA5Ni44MjEgNzIuMTkwQzk2LjgyMSA3Mi4xOTAgOTcuMDc3IDczLjIxOCA5Ny4wNzcgNzMuMjE4Qzk3LjA3NyA3My4yMTggOTcuMjA3IDczLjM0OCA5Ny4yMDcgNzMuMzQ4Qzk3LjIwNyA3My4zNDggOTcuMzM0IDczLjIxOCA5Ny4zMzQgNzMuMjE4Qzk3Ljg0OSA3Mi40NDcgOTkuMTM1IDcxLjkzMSAxMDAuMTY1IDcxLjkzMUMxMDMuMjU0IDcxLjkzMSAxMDUuMDU1IDczLjk5MSAxMDUuMDU1IDc2LjgyMEMxMDUuMDU1IDc2LjgyMCAxMDUuMDU1IDg0LjI4MiAxMDUuMDU1IDg0LjI4MkMxMDUuMDU1IDg0LjI4MiAxMDIuNDgwIDg0LjI4MiAxMDIuNDgwIDg0LjI4MkMxMDIuNDgwIDg0LjI4MiAxMDIuNDgwIDc2LjgyMCAxMDIuNDgwIDc2LjgyMEMxMDIuNDAzIDc1LjE3NCAxMDEuNjA2IDc0LjI0OCA5OS45MDggNzQuMjQ4Qzk4LjM5MSA3NC4yNDggOTcuMTMwIDc1LjQ4MiA5Ny4wNzcgNzYuOTc0Qzk3LjA3NyA3Ni45NzQgOTcuMDc3IDg0LjI4MiA5Ny4wNzcgODQuMjgyQzk3LjA3NyA4NC4yODIgOTQuNTA1IDg0LjI4MiA5NC41MDUgODQuMjgyQzk0LjUwNSA4NC4yODIgOTQuNTA1IDcyLjE5MCA5NC41MDUgNzIuMTkwWiIgZmlsbD0iI0JDMDA2NyI+PC9wYXRoPgo8cGF0aCBkPSJNMTA4Ljc3OCA3Ni42MTVDMTA4Ljc3OCA3Ni42MTUgMTE0Ljk1NSA3Ni42MTUgMTE0Ljk1NSA3Ni42MTVDMTE0LjgyNSA3NS4yNzcgMTEzLjUzOSA3NC4yNDggMTExLjk5NSA3NC4yNDhDMTEwLjE5MyA3NC4yNDggMTA5LjE2NiA3NS4yNzcgMTA4Ljc3OCA3Ni42MTVaTTEwOC42NTEgNzguODgwQzEwOC42NTEgODAuNjgxIDEwOS45MzcgODIuMjI0IDExMi4xMjQgODIuMjI0QzExMy42NjkgODIuMjI0IDExNC43MjQgODEuNDUyIDExNS4xMDkgODAuNDIyQzExNS4xMDkgODAuNDIyIDExNy4yNzAgODEuNDUyIDExNy4yNzAgODEuNDUyQzExNi4yNDEgODMuMjUzIDExNC40MzkgODQuNTM5IDExMS45OTUgODQuNTM5QzEwOC43NzggODQuNTM5IDEwNi4wNzcgODEuOTY3IDEwNi4wNzcgNzguMjM1QzEwNi4wNzcgNzQuNTA0IDEwOC42NTEgNzEuOTMxIDExMS45OTUgNzEuOTMxQzExNS4wODQgNzEuOTMxIDExNy42NTYgNzQuMzc3IDExNy42NTYgNzguMTA2QzExNy42NTYgNzguMTA2IDExNy4zOTkgNzguODgwIDExNy4zOTkgNzguODgwQzExNy4zOTkgNzguODgwIDEwOC42NTEgNzguODgwIDEwOC42NTEgNzguODgwWiIgZmlsbD0iI0JDMDA2NyI+PC9wYXRoPgo8cGF0aCBkPSJNMTI0LjM0MCA3NC4yNDhDMTIxLjg5NCA3NC4yNDggMTIwLjU4MiA3Ni4wNDkgMTIwLjU4MiA3OC4yMzVDMTIwLjU4MiA4MC40MjIgMTIxLjg5NCA4Mi4yMjQgMTI0LjM0MCA4Mi4yMjRDMTI2LjUyNiA4Mi4yMjQgMTI4LjA2OSA4MC40MjIgMTI4LjA2OSA3OC4yMzVDMTI4LjA2OSA3Ni4wNDkgMTI2LjUyNiA3NC4yNDggMTI0LjM0MCA3NC4yNDhaTTEzMC4zODUgODQuMjgyQzEzMC4zODUgODQuMjgyIDEyOC4wNjkgODQuMjgyIDEyOC4wNjkgODQuMjgyQzEyOC4wNjkgODQuMjgyIDEyNy44MTIgODMuMjUzIDEyNy44MTIgODMuMjUzQzEyNy44MTIgODMuMjUzIDEyNy42ODQgODMuMTI1IDEyNy42ODQgODMuMTI1QzEyNy42ODQgODMuMTI1IDEyNy41NTYgODMuMjUzIDEyNy41NTYgODMuMjUzQzEyNi43ODMgODQuMDI2IDEyNS40OTcgODQuNTM5IDEyNC4yMTEgODQuNTM5QzEyMC44NjUgODQuNTM5IDExOC4wMzQgODEuOTY3IDExOC4wMzQgNzguMjM1QzExOC4wMzQgNzQuNTA0IDEyMC44NjUgNzEuOTMxIDEyNC4yMTEgNzEuOTMxQzEyNS40OTcgNzEuOTMxIDEyNi43ODMgNzIuNDQ3IDEyNy41NTYgNzMuMjE4QzEyNy41NTYgNzMuMjE4IDEyNy42ODQgNzMuMzQ4IDEyNy42ODQgNzMuMzQ4QzEyNy42ODQgNzMuMzQ4IDEyNy44MTIgNzMuMjE4IDEyNy44MTIgNzMuMjE4QzEyNy44MTIgNzMuMjE4IDEyOC4wNjkgNzIuMTkwIDEyOC4wNjkgNzIuMTkwQzEyOC4wNjkgNzIuMTkwIDEzMC4zODUgNzIuMTkwIDEzMC4zODUgNzIuMTkwQzEzMC4zODUgNzIuMTkwIDEzMC4zODUgODQuMjgyIDEzMC4zODUgODQuMjgyWiIgZmlsbD0iI0JDMDA2NyI+PC9wYXRoPgo8cGF0aCBkPSJNMTMyLjQzNyA3Mi4xOTBDMTMyLjQzNyA3Mi4xOTAgMTM0Ljc1MyA3Mi4xOTAgMTM0Ljc1MyA3Mi4xOTBDMTM0Ljc1MyA3Mi4xOTAgMTM1LjAxMCA3My40NzYgMTM1LjAxMCA3My40NzZDMTM1LjAxMCA3My40NzYgMTM1LjEzOSA3My42MDMgMTM1LjEzOSA3My42MDNDMTM1LjEzOSA3My42MDMgMTM1LjI2NiA3My40NzYgMTM1LjI2NiA3My40NzZDMTM2LjAzOSA3Mi40NDcgMTM3LjA2NyA3MS45MzEgMTM4LjA5NyA3MS45MzFDMTM4LjYxMSA3MS45MzEgMTM4Ljg3MCA3MS45MzEgMTM5LjM4MyA3Mi4xOTBDMTM5LjM4MyA3Mi4xOTAgMTM5LjM4MyA3NC41MDQgMTM5LjM4MyA3NC41MDRDMTM5LjM4MyA3NC41MDQgMTM3Ljg0MCA3NC41MDQgMTM3Ljg0MCA3NC41MDRDMTM2LjMyMiA3NC41MDQgMTM1LjA2MSA3NS43NDAgMTM1LjAxMCA3Ny4yMzJDMTM1LjAxMCA3Ny4yMzIgMTM1LjAxMCA4NC4yODIgMTM1LjAxMCA4NC4yODJDMTM1LjAxMCA4NC4yODIgMTMyLjQzNyA4NC4yODIgMTMyLjQzNyA4NC4yODJDMTMyLjQzNyA4NC4yODIgMTMyLjQzNyA3Mi4xOTAgMTMyLjQzNyA3Mi4xOTBaIiBmaWxsPSIjQkMwMDY3Ij48L3BhdGg+CjxwYXRoIGQ9Ik0xNTUuNDU3IDczLjIxOEMxNTYuMTAxIDcyLjQ0NyAxNTcuMzg4IDcxLjkzMSAxNTguNDE3IDcxLjkzMUMxNjEuMjQ3IDcxLjkzMSAxNjIuNzkwIDczLjczMyAxNjIuNzkwIDc2LjMwNkMxNjIuNzkwIDc2LjMwNiAxNjIuNzkwIDg0LjI4MiAxNjIuNzkwIDg0LjI4MkMxNjIuNzkwIDg0LjI4MiAxNjAuMjE4IDg0LjI4MiAxNjAuMjE4IDg0LjI4MkMxNjAuMjE4IDg0LjI4MiAxNjAuMjE4IDc2LjU2MyAxNjAuMjE4IDc2LjU2M0MxNjAuMjE4IDc1LjAxOSAxNTkuNDQ2IDc0LjI0OCAxNTguMTU4IDc0LjI0OEMxNTYuNjQxIDc0LjI0OCAxNTUuMzgwIDc1LjQ4MiAxNTUuMzMwIDc2Ljk3NEMxNTUuMzMwIDc2Ljk3NCAxNTUuMzMwIDg0LjI4MiAxNTUuMzMwIDg0LjI4MkMxNTUuMzMwIDg0LjI4MiAxNTIuNzU2IDg0LjI4MiAxNTIuNzU2IDg0LjI4MkMxNTIuNzU2IDg0LjI4MiAxNTIuNzU2IDc2LjU2MyAxNTIuNzU2IDc2LjU2M0MxNTIuNzU2IDc1LjAxOSAxNTEuOTg0IDc0LjI0OCAxNTAuNjk4IDc0LjI0OEMxNDkuMTgxIDc0LjI0OCAxNDcuOTIwIDc1LjQ4MiAxNDcuODY3IDc2Ljk3NEMxNDcuODY3IDc2Ljk3NCAxNDcuODY3IDg0LjI4MiAxNDcuODY3IDg0LjI4MkMxNDcuODY3IDg0LjI4MiAxNDUuMjk1IDg0LjI4MiAxNDUuMjk1IDg0LjI4MkMxNDUuMjk1IDg0LjI4MiAxNDUuMjk1IDcyLjE5MCAxNDUuMjk1IDcyLjE5MEMxNDUuMjk1IDcyLjE5MCAxNDcuNjExIDcyLjE5MCAxNDcuNjExIDcyLjE5MEMxNDcuNjExIDcyLjE5MCAxNDcuODY3IDczLjIxOCAxNDcuODY3IDczLjIxOEMxNDcuODY3IDczLjIxOCAxNDcuOTk3IDczLjM0OCAxNDcuOTk3IDczLjM0OEMxNDcuOTk3IDczLjM0OCAxNDguMTI0IDczLjIxOCAxNDguMTI0IDczLjIxOEMxNDguNjM5IDcyLjQ0NyAxNDkuOTI1IDcxLjkzMSAxNTAuOTU1IDcxLjkzMUMxNTIuODA4IDcxLjkzMSAxNTQuMTQ1IDcyLjczMCAxNTQuODE0IDczLjk5MUMxNTQuODE0IDczLjk5MSAxNTUuNDU3IDczLjIxOCAxNTUuNDU3IDczLjIxOFoiIGZpbGw9IiMwMDJFNjciPjwvcGF0aD4KPHBhdGggZD0iTTE3MC4xMTIgODIuMjI0QzE3Mi41NTYgODIuMjI0IDE3My44NDIgODAuNDIyIDE3My44NDIgNzguMjM1QzE3My44NDIgNzYuMDQ5IDE3Mi41NTYgNzQuMjQ4IDE3MC4xMTIgNzQuMjQ4QzE2Ny42NjggNzQuMjQ4IDE2Ni4zODIgNzYuMDQ5IDE2Ni4zODIgNzguMjM1QzE2Ni4zODIgODAuNDIyIDE2Ny42NjggODIuMjI0IDE3MC4xMTIgODIuMjI0Wk0xNzAuMTEyIDcxLjkzMUMxNzMuNDU2IDcxLjkzMSAxNzYuNDE2IDc0LjUwNCAxNzYuNDE2IDc4LjIzNUMxNzYuNDE2IDgxLjk2NyAxNzMuNDU2IDg0LjUzOSAxNzAuMTEyIDg0LjUzOUMxNjYuNzY3IDg0LjUzOSAxNjMuODA4IDgxLjk2NyAxNjMuODA4IDc4LjIzNUMxNjMuODA4IDc0LjUwNCAxNjYuNzY3IDcxLjkzMSAxNzAuMTEyIDcxLjkzMVoiIGZpbGw9IiMwMDJFNjciPjwvcGF0aD4KPHBhdGggZD0iTTE3Ni4wMjMgNzIuMTkwQzE3Ni4wMjMgNzIuMTkwIDE3OC4zNjYgNzIuMTkwIDE3OC4zNjYgNzIuMTkwQzE3OC4zNjYgNzIuMTkwIDE3OC4zNjYgNjkuNjE2IDE3OC4zNjYgNjkuNjE2QzE3OC4zNjYgNjkuNjE2IDE4MC4zOTggNjcuMDQ0IDE4MC4zOTggNjcuMDQ0QzE4MC4zOTggNjcuMDQ0IDE4MC44ODYgNjcuMDQ0IDE4MC44ODYgNjcuMDQ0QzE4MC44ODYgNjcuMDQ0IDE4MC44ODYgNzIuMTkwIDE4MC44ODYgNzIuMTkwQzE4MC44ODYgNzIuMTkwIDE4My40ODUgNzIuMTkwIDE4My40ODUgNzIuMTkwQzE4My40ODUgNzIuMTkwIDE4My40ODUgNzQuNTA0IDE4My40ODUgNzQuNTA0QzE4My40ODUgNzQuNTA0IDE4MC44ODYgNzQuNTA0IDE4MC44ODYgNzQuNTA0QzE4MC44ODYgNzQuNTA0IDE4MC44ODYgODAuNjgxIDE4MC44ODYgODAuNjgxQzE4MC44ODYgODEuNDUyIDE4MS40MjggODEuOTY3IDE4Mi4xOTkgODEuOTY3QzE4Mi4xOTkgODEuOTY3IDE4My43NDQgODEuNzEwIDE4My43NDQgODEuNzEwQzE4My43NDQgODEuNzEwIDE4My43NDQgODQuMDI2IDE4My43NDQgODQuMDI2QzE4My43NDQgODQuMDI2IDE4Mi4zMjggODQuMjgyIDE4Mi4zMjggODQuMjgyQzE3OS43NTQgODQuMjgyIDE3OC4zNjYgODIuOTk2IDE3OC4zNjYgODAuNjgxQzE3OC4zNjYgODAuNjgxIDE3OC4zNjYgNzQuNTA0IDE3OC4zNjYgNzQuNTA0QzE3OC4zNjYgNzQuNTA0IDE3Ni4wMjMgNzQuNTA0IDE3Ni4wMjMgNzQuNTA0QzE3Ni4wMjMgNzQuNTA0IDE3Ni4wMjMgNzIuMTkwIDE3Ni4wMjMgNzIuMTkwWiIgZmlsbD0iIzAwMkU2NyI+PC9wYXRoPgo8cGF0aCBkPSJNMTg1LjA1MiA3Mi4xOTBDMTg1LjA1MiA3Mi4xOTAgMTg3LjU3MyA3Mi4xOTAgMTg3LjU3MyA3Mi4xOTBDMTg3LjU3MyA3Mi4xOTAgMTg3LjU3MyA4NC4yODIgMTg3LjU3MyA4NC4yODJDMTg3LjU3MyA4NC4yODIgMTg1LjA1MiA4NC4yODIgMTg1LjA1MiA4NC4yODJDMTg1LjA1MiA4NC4yODIgMTg1LjA1MiA3Mi4xOTAgMTg1LjA1MiA3Mi4xOTBaTTE4NS4wMjYgNjcuMDQ0QzE4NS4wMjYgNjcuMDQ0IDE4Ny41OTkgNjcuMDQ0IDE4Ny41OTkgNjcuMDQ0QzE4Ny41OTkgNjcuMDQ0IDE4Ny41OTkgNjkuODc0IDE4Ny41OTkgNjkuODc0QzE4Ny41OTkgNjkuODc0IDE4NS4wMjYgNjkuODc0IDE4NS4wMjYgNjkuODc0QzE4NS4wMjYgNjkuODc0IDE4NS4wMjYgNjcuMDQ0IDE4NS4wMjYgNjcuMDQ0WiIgZmlsbD0iIzAwMkU2NyI+PC9wYXRoPgo8cGF0aCBkPSJNMTk1LjE4NiA4Mi4yMjRDMTk3LjYzMCA4Mi4yMjQgMTk4LjkxNiA4MC40MjIgMTk4LjkxNiA3OC4yMzVDMTk4LjkxNiA3Ni4wNDkgMTk3LjYzMCA3NC4yNDggMTk1LjE4NiA3NC4yNDhDMTkyLjc0MSA3NC4yNDggMTkxLjQ1NSA3Ni4wNDkgMTkxLjQ1NSA3OC4yMzVDMTkxLjQ1NSA4MC40MjIgMTkyLjc0MSA4Mi4yMjQgMTk1LjE4NiA4Mi4yMjRaTTE5NS4xODYgNzEuOTMxQzE5OC41MzAgNzEuOTMxIDIwMS40OTAgNzQuNTA0IDIwMS40OTAgNzguMjM1QzIwMS40OTAgODEuOTY3IDE5OC41MzAgODQuNTM5IDE5NS4xODYgODQuNTM5QzE5MS44NDEgODQuNTM5IDE4OC44ODEgODEuOTY3IDE4OC44ODEgNzguMjM1QzE4OC44ODEgNzQuNTA0IDE5MS44NDEgNzEuOTMxIDE5NS4xODYgNzEuOTMxWiIgZmlsbD0iIzAwMkU2NyI+PC9wYXRoPgo8cGF0aCBkPSJNMjAyLjc3MCA3Mi4xOTBDMjAyLjc3MCA3Mi4xOTAgMjA1LjA4NyA3Mi4xOTAgMjA1LjA4NyA3Mi4xOTBDMjA1LjA4NyA3Mi4xOTAgMjA1LjM0MyA3My4yMTggMjA1LjM0MyA3My4yMThDMjA1LjM0MyA3My4yMTggMjA1LjQ3MiA3My4zNDggMjA1LjQ3MiA3My4zNDhDMjA1LjQ3MiA3My4zNDggMjA1LjYwMCA3My4yMTggMjA1LjYwMCA3My4yMThDMjA2LjExNCA3Mi40NDcgMjA3LjQwMiA3MS45MzEgMjA4LjQzMCA3MS45MzFDMjExLjUxOCA3MS45MzEgMjEzLjMyMCA3My45OTEgMjEzLjMyMCA3Ni44MjBDMjEzLjMyMCA3Ni44MjAgMjEzLjMyMCA4NC4yODIgMjEzLjMyMCA4NC4yODJDMjEzLjMyMCA4NC4yODIgMjEwLjc0NiA4NC4yODIgMjEwLjc0NiA4NC4yODJDMjEwLjc0NiA4NC4yODIgMjEwLjc0NiA3Ni44MjAgMjEwLjc0NiA3Ni44MjBDMjEwLjY2OSA3NS4xNzQgMjA5Ljg3MCA3NC4yNDggMjA4LjE3NCA3NC4yNDhDMjA2LjY1NiA3NC4yNDggMjA1LjM5NCA3NS40ODIgMjA1LjM0MyA3Ni45NzRDMjA1LjM0MyA3Ni45NzQgMjA1LjM0MyA4NC4yODIgMjA1LjM0MyA4NC4yODJDMjA1LjM0MyA4NC4yODIgMjAyLjc3MCA4NC4yODIgMjAyLjc3MCA4NC4yODJDMjAyLjc3MCA4NC4yODIgMjAyLjc3MCA3Mi4xOTAgMjAyLjc3MCA3Mi4xOTBaIiBmaWxsPSIjMDAyRTY3Ij48L3BhdGg+CjxwYXRoIGQ9Ik0yMjAuMjU3IDcyLjE5MEMyMjAuMjU3IDcyLjE5MCAyMjIuNTcyIDcyLjE5MCAyMjIuNTcyIDcyLjE5MEMyMjIuNTcyIDcyLjE5MCAyMjIuODI5IDczLjQ3NiAyMjIuODI5IDczLjQ3NkMyMjIuODI5IDczLjQ3NiAyMjIuOTU4IDczLjYwMyAyMjIuOTU4IDczLjYwM0MyMjIuOTU4IDczLjYwMyAyMjMuMDg2IDczLjQ3NiAyMjMuMDg2IDczLjQ3NkMyMjMuODU4IDcyLjQ0NyAyMjQuODg5IDcxLjkzMSAyMjUuOTE2IDcxLjkzMUMyMjYuNDMxIDcxLjkzMSAyMjYuNjg5IDcxLjkzMSAyMjcuMjAyIDcyLjE5MEMyMjcuMjAyIDcyLjE5MCAyMjcuMjAyIDc0LjUwNCAyMjcuMjAyIDc0LjUwNEMyMjcuMjAyIDc0LjUwNCAyMjUuNjU5IDc0LjUwNCAyMjUuNjU5IDc0LjUwNEMyMjQuMTQzIDc0LjUwNCAyMjIuODgxIDc1Ljc0MCAyMjIuODI5IDc3LjIzMkMyMjIuODI5IDc3LjIzMiAyMjIuODI5IDg0LjI4MiAyMjIuODI5IDg0LjI4MkMyMjIuODI5IDg0LjI4MiAyMjAuMjU3IDg0LjI4MiAyMjAuMjU3IDg0LjI4MkMyMjAuMjU3IDg0LjI4MiAyMjAuMjU3IDcyLjE5MCAyMjAuMjU3IDcyLjE5MFoiIGZpbGw9IiM5RkEwQ0MiPjwvcGF0aD4KPHBhdGggZD0iTTIzMi45ODcgODIuMjI0QzIzNS40MzEgODIuMjI0IDIzNi43MTcgODAuNDIyIDIzNi43MTcgNzguMjM1QzIzNi43MTcgNzYuMDQ5IDIzNS40MzEgNzQuMjQ4IDIzMi45ODcgNzQuMjQ4QzIzMC41NDIgNzQuMjQ4IDIyOS4yNTYgNzYuMDQ5IDIyOS4yNTYgNzguMjM1QzIyOS4yNTYgODAuNDIyIDIzMC41NDIgODIuMjI0IDIzMi45ODcgODIuMjI0Wk0yMzIuOTg3IDcxLjkzMUMyMzYuMzMxIDcxLjkzMSAyMzkuMjkxIDc0LjUwNCAyMzkuMjkxIDc4LjIzNUMyMzkuMjkxIDgxLjk2NyAyMzYuMzMxIDg0LjUzOSAyMzIuOTg3IDg0LjUzOUMyMjkuNjQyIDg0LjUzOSAyMjYuNjgyIDgxLjk2NyAyMjYuNjgyIDc4LjIzNUMyMjYuNjgyIDc0LjUwNCAyMjkuNjQyIDcxLjkzMSAyMzIuOTg3IDcxLjkzMVoiIGZpbGw9IiM5RkEwQ0MiPjwvcGF0aD4KPHBhdGggZD0iTTI0Ni42MTcgODIuMjI0QzI0OS4wNjEgODIuMjI0IDI1MC4zNDggODAuNDIyIDI1MC4zNDggNzguMjM1QzI1MC4zNDggNzYuMDQ5IDI0OS4wNjEgNzQuMjQ4IDI0Ni42MTcgNzQuMjQ4QzI0NC40MzAgNzQuMjQ4IDI0Mi44ODggNzYuMDQ5IDI0Mi44ODggNzguMjM1QzI0Mi44ODggODAuNDIyIDI0NC40MzAgODIuMjI0IDI0Ni42MTcgODIuMjI0Wk0yNDAuNTcxIDY0LjcyOEMyNDAuNTcxIDY0LjcyOCAyNDMuMTE5IDY0LjcyOCAyNDMuMTE5IDY0LjcyOEMyNDMuMTE5IDY0LjcyOCAyNDMuMTE5IDczLjIxOCAyNDMuMTE5IDczLjIxOEMyNDMuMTE5IDczLjIxOCAyNDMuMjczIDczLjM0OCAyNDMuMjczIDczLjM0OEMyNDMuMjczIDczLjM0OCAyNDMuNDAwIDczLjIxOCAyNDMuNDAwIDczLjIxOEMyNDQuMTc0IDcyLjQ0NyAyNDUuNDg0IDcxLjkzMSAyNDYuNzQ2IDcxLjkzMUMyNTAuMDkyIDcxLjkzMSAyNTIuOTIyIDc0LjUwNCAyNTIuOTIyIDc4LjIzNUMyNTIuOTIyIDgxLjk2NyAyNTAuMDkyIDg0LjUzOSAyNDYuNzQ2IDg0LjUzOUMyNDUuNDYwIDg0LjUzOSAyNDQuMTc0IDg0LjAyNiAyNDMuNDAwIDgzLjI1M0MyNDMuNDAwIDgzLjI1MyAyNDMuMjczIDgzLjEyNSAyNDMuMjczIDgzLjEyNUMyNDMuMjczIDgzLjEyNSAyNDMuMTE5IDgzLjI1MyAyNDMuMTE5IDgzLjI1M0MyNDMuMTE5IDgzLjI1MyAyNDIuODg4IDg0LjI4MiAyNDIuODg4IDg0LjI4MkMyNDIuODg4IDg0LjI4MiAyNDAuNTcxIDg0LjI4MiAyNDAuNTcxIDg0LjI4MkMyNDAuNTcxIDg0LjI4MiAyNDAuNTcxIDY0LjcyOCAyNDAuNTcxIDY0LjcyOFoiIGZpbGw9IiM5RkEwQ0MiPjwvcGF0aD4KPHBhdGggZD0iTTI1OS43MzMgODIuMjI0QzI2Mi4xNzYgODIuMjI0IDI2My40NjMgODAuNDIyIDI2My40NjMgNzguMjM1QzI2My40NjMgNzYuMDQ5IDI2Mi4xNzYgNzQuMjQ4IDI1OS43MzMgNzQuMjQ4QzI1Ny4yODggNzQuMjQ4IDI1Ni4wMDIgNzYuMDQ5IDI1Ni4wMDIgNzguMjM1QzI1Ni4wMDIgODAuNDIyIDI1Ny4yODggODIuMjI0IDI1OS43MzMgODIuMjI0Wk0yNTkuNzMzIDcxLjkzMUMyNjMuMDc3IDcxLjkzMSAyNjYuMDM2IDc0LjUwNCAyNjYuMDM2IDc4LjIzNUMyNjYuMDM2IDgxLjk2NyAyNjMuMDc3IDg0LjUzOSAyNTkuNzMzIDg0LjUzOUMyNTYuMzg4IDg0LjUzOSAyNTMuNDI4IDgxLjk2NyAyNTMuNDI4IDc4LjIzNUMyNTMuNDI4IDc0LjUwNCAyNTYuMzg4IDcxLjkzMSAyNTkuNzMzIDcxLjkzMVoiIGZpbGw9IiM5RkEwQ0MiPjwvcGF0aD4KPHBhdGggZD0iTTI2NS42NDIgNzIuMTkwQzI2NS42NDIgNzIuMTkwIDI2Ny45ODQgNzIuMTkwIDI2Ny45ODQgNzIuMTkwQzI2Ny45ODQgNzIuMTkwIDI2Ny45ODQgNjkuNjE2IDI2Ny45ODQgNjkuNjE2QzI2Ny45ODQgNjkuNjE2IDI3MC4wMTcgNjcuMDQ0IDI3MC4wMTcgNjcuMDQ0QzI3MC4wMTcgNjcuMDQ0IDI3MC41MDUgNjcuMDQ0IDI3MC41MDUgNjcuMDQ0QzI3MC41MDUgNjcuMDQ0IDI3MC41MDUgNzIuMTkwIDI3MC41MDUgNzIuMTkwQzI3MC41MDUgNzIuMTkwIDI3My4xMDQgNzIuMTkwIDI3My4xMDQgNzIuMTkwQzI3My4xMDQgNzIuMTkwIDI3My4xMDQgNzQuNTA0IDI3My4xMDQgNzQuNTA0QzI3My4xMDQgNzQuNTA0IDI3MC41MDUgNzQuNTA0IDI3MC41MDUgNzQuNTA0QzI3MC41MDUgNzQuNTA0IDI3MC41MDUgODAuNjgxIDI3MC41MDUgODAuNjgxQzI3MC41MDUgODEuNDUyIDI3MS4wNDcgODEuOTY3IDI3MS44MTggODEuOTY3QzI3MS44MTggODEuOTY3IDI3My4zNjIgODEuNzEwIDI3My4zNjIgODEuNzEwQzI3My4zNjIgODEuNzEwIDI3My4zNjIgODQuMDI2IDI3My4zNjIgODQuMDI2QzI3My4zNjIgODQuMDI2IDI3MS45NDcgODQuMjgyIDI3MS45NDcgODQuMjgyQzI2OS4zNzMgODQuMjgyIDI2Ny45ODQgODIuOTk2IDI2Ny45ODQgODAuNjgxQzI2Ny45ODQgODAuNjgxIDI2Ny45ODQgNzQuNTA0IDI2Ny45ODQgNzQuNTA0QzI2Ny45ODQgNzQuNTA0IDI2NS42NDIgNzQuNTA0IDI2NS42NDIgNzQuNTA0QzI2NS42NDIgNzQuNTA0IDI2NS42NDIgNzIuMTkwIDI2NS42NDIgNzIuMTkwWiIgZmlsbD0iIzlGQTBDQyI+PC9wYXRoPgo8cGF0aCBkPSJNMjc0LjY3MCA3Mi4xOTBDMjc0LjY3MCA3Mi4xOTAgMjc3LjE5MiA3Mi4xOTAgMjc3LjE5MiA3Mi4xOTBDMjc3LjE5MiA3Mi4xOTAgMjc3LjE5MiA4NC4yODIgMjc3LjE5MiA4NC4yODJDMjc3LjE5MiA4NC4yODIgMjc0LjY3MCA4NC4yODIgMjc0LjY3MCA4NC4yODJDMjc0LjY3MCA4NC4yODIgMjc0LjY3MCA3Mi4xOTAgMjc0LjY3MCA3Mi4xOTBaTTI3NC42NDUgNjcuMDQ0QzI3NC42NDUgNjcuMDQ0IDI3Ny4yMTggNjcuMDQ0IDI3Ny4yMTggNjcuMDQ0QzI3Ny4yMTggNjcuMDQ0IDI3Ny4yMTggNjkuODc0IDI3Ny4yMTggNjkuODc0QzI3Ny4yMTggNjkuODc0IDI3NC42NDUgNjkuODc0IDI3NC42NDUgNjkuODc0QzI3NC42NDUgNjkuODc0IDI3NC42NDUgNjcuMDQ0IDI3NC42NDUgNjcuMDQ0WiIgZmlsbD0iIzlGQTBDQyI+PC9wYXRoPgo8cGF0aCBkPSJNMjg0LjgwNiA4Mi4yMjRDMjg2LjM0OCA4Mi4yMjQgMjg3LjUzMiA4MS4xOTUgMjg3Ljk0MiA4MC4xNjZDMjg3Ljk0MiA4MC4xNjYgMjg5Ljk1MCA4MS40NTIgMjg5Ljk1MCA4MS40NTJDMjg4Ljk0NyA4My4yNTMgMjg3LjExOSA4NC41MzkgMjg0LjY3NiA4NC41MzlDMjgxLjQzMyA4NC41MzkgMjc4LjUwMCA4MS45NjcgMjc4LjUwMCA3OC4yMzVDMjc4LjUwMCA3NC41MDQgMjgxLjQzMyA3MS45MzEgMjg0LjY3NiA3MS45MzFDMjg3LjExOSA3MS45MzEgMjg4LjkyMiA3My4yMTggMjg5LjkyNSA3NS4wMTlDMjg5LjkyNSA3NS4wMTkgMjg3LjkxNyA3Ni4zMDYgMjg3LjkxNyA3Ni4zMDZDMjg3LjUwNyA3NS4yNzcgMjg2LjM0OCA3NC4yNDggMjg0LjgwNiA3NC4yNDhDMjgyLjM2MCA3NC4yNDggMjgxLjAyMiA3Ni4wNDkgMjgxLjAyMiA3OC4yMzVDMjgxLjAyMiA4MC40MjIgMjgyLjM2MCA4Mi4yMjQgMjg0LjgwNiA4Mi4yMjRaIiBmaWxsPSIjOUZBMENDIj48L3BhdGg+CjxwYXRoIGQ9Ik0yODkuOTQ0IDgwLjkzNkMyODkuOTQ0IDgwLjkzNiAyOTIuMjYxIDgwLjAzNiAyOTIuMjYxIDgwLjAzNkMyOTIuMzkwIDgxLjMyMiAyOTMuNDE3IDgyLjI3NSAyOTQuNzAzIDgyLjI3NUMyOTUuOTkxIDgyLjI3NSAyOTYuNjM0IDgxLjU4MSAyOTYuNjM0IDgwLjgwOUMyOTYuNjM0IDgwLjA2MyAyOTYuMTE5IDc5LjY3NiAyOTUuMDkxIDc5LjQ5NkMyOTQuNjUzIDc5LjQxOSAyOTQuMjE2IDc5LjMxNyAyOTMuODAzIDc5LjIxM0MyOTEuNzQ1IDc4LjY5OCAyOTAuMzMwIDc3LjQ2NCAyOTAuMzMwIDc1LjUzNEMyOTAuMzMwIDczLjIxOCAyOTIuNTE3IDcxLjkzMSAyOTQuNTc2IDcxLjkzMUMyOTYuNzYzIDcxLjkzMSAyOTguNjkyIDczLjM0OCAyOTguOTQ5IDc1LjUzNEMyOTguOTQ5IDc1LjUzNCAyOTYuMzc3IDc1LjUzNCAyOTYuMzc3IDc1LjUzNEMyOTYuMzc3IDc0Ljc2MyAyOTUuNjAzIDc0LjE5NSAyOTQuNTc2IDc0LjE5NUMyOTMuNTQ3IDc0LjE5NSAyOTIuNzc1IDc0Ljc2MyAyOTIuNzc1IDc1LjUzNEMyOTIuNzc1IDc2LjMwNiAyOTMuMzkzIDc2Ljc0MyAyOTQuMzE3IDc2LjkyNEMyOTQuMzE3IDc2LjkyNCAyOTUuNjAzIDc3LjE4MSAyOTUuNjAzIDc3LjE4MUMyOTcuNjExIDc3LjYxOCAyOTkuMDc4IDc4Ljc1MCAyOTkuMDc4IDgwLjgwOUMyOTkuMDc4IDgyLjg2NyAyOTcuMTQ4IDg0LjUzOSAyOTQuNzAzIDg0LjUzOUMyOTIuMjYxIDg0LjUzOSAyOTAuNDU5IDgzLjEyNSAyODkuOTQ0IDgwLjkzNloiIGZpbGw9IiM5RkEwQ0MiPjwvcGF0aD4KPHBhdGggZD0iTTI5OC4wNjQgOTIuNzYwQzI5OC4wNjQgOTIuNzYwIDI0My41MzUgOTIuNzYwIDI0My41MzUgOTIuNzYwQzI0My4xNzggOTIuNzYwIDI0Mi44ODggOTMuMDUwIDI0Mi44ODggOTMuNDA3QzI0Mi44ODggOTMuNDA3IDI0Mi44ODggMTMxLjM5MiAyNDIuODg4IDEzMS4zOTJDMjQyLjg4OCAxMzEuNzUxIDI0My4xNzggMTMyLjA0MSAyNDMuNTM1IDEzMi4wNDFDMjQzLjUzNSAxMzIuMDQxIDI5NC41OTkgMTMyLjA0MSAyOTQuNTk5IDEzMi4wNDFDMjk0LjgzMCAxMzIuMDQxIDI5NS4wNDQgMTMxLjkxNyAyOTUuMTYwIDEzMS43MTdDMjk1LjE2MCAxMzEuNzE3IDI5OC42MjYgMTI1LjcxMyAyOTguNjI2IDEyNS43MTNDMjk4LjY4MyAxMjUuNjE0IDI5OC43MTMgMTI1LjUwMyAyOTguNzEzIDEyNS4zOTBDMjk4LjcxMyAxMjUuMzkwIDI5OC43MTMgOTMuNDA3IDI5OC43MTMgOTMuNDA3QzI5OC43MTMgOTMuMDUwIDI5OC40MjMgOTIuNzYwIDI5OC4wNjQgOTIuNzYwWiIgZmlsbD0iI0ZGRTAwMCI+PC9wYXRoPgo8cGF0aCBkPSJNMjg4LjkwMiAxMDcuMDA3QzI4OC45MDIgMTA3LjAwNyAyODYuMzY5IDEwMi42MjYgMjg2LjM2OSAxMDIuNjI2QzI4Ni4yNzggMTAyLjQ2OSAyODYuMTk3IDEwMi4zNjMgMjg1Ljk3OCAxMDIuMzYzQzI4NS45NzggMTAyLjM2MyAyODQuNTk3IDEwMi4zNjMgMjg0LjU5NyAxMDIuMzYzQzI4NC4zOTYgMTAyLjM2MyAyODQuMzA4IDEwMi41NjQgMjg0LjQwNiAxMDIuNzM1QzI4NC40MDYgMTAyLjczNSAyODYuODc3IDEwNy4wMDcgMjg2Ljg3NyAxMDcuMDA3QzI4Ni45MTYgMTA3LjA3NCAyODYuOTIzIDEwNy4xMjMgMjg2Ljg3OCAxMDcuMjAxQzI4Ni44NzggMTA3LjIwMSAyODQuNDA3IDExMS40NzMgMjg0LjQwNyAxMTEuNDczQzI4NC4zMDggMTExLjY0NCAyODQuMzk2IDExMS44NDYgMjg0LjU5OCAxMTEuODQ2QzI4NC41OTggMTExLjg0NiAyODUuOTc4IDExMS44NDYgMjg1Ljk3OCAxMTEuODQ2QzI4Ni4xOTggMTExLjg0NiAyODYuMjc5IDExMS43NDAgMjg2LjM3MCAxMTEuNTgyQzI4Ni4zNzAgMTExLjU4MiAyODguOTAyIDEwNy4yMDEgMjg4LjkwMiAxMDcuMjAxQzI4OC45NDMgMTA3LjEzMSAyODguOTQzIDEwNy4wNzkgMjg4LjkwMiAxMDcuMDA3Wk0yNjUuMzQwIDExMS41MDdDMjY1LjM0MCAxMTEuNTA3IDI2My44MTEgMTA4LjEzNyAyNjMuODExIDEwOC4xMzdDMjYzLjc4NiAxMDguMDg2IDI2My43OTcgMTA4LjAyNSAyNjMuODM2IDEwNy45ODZDMjYzLjgzNiAxMDcuOTg2IDI2NC43NzUgMTA3LjAzMiAyNjQuNzc1IDEwNy4wMzJDMjY0LjkyNCAxMDYuODg1IDI2NS4wMDcgMTA2LjY4MyAyNjUuMDA3IDEwNi40NzRDMjY1LjAwNyAxMDYuNDc0IDI2NS4wMDcgMTA0LjQwMSAyNjUuMDA3IDEwNC40MDFDMjY1LjAwNyAxMDQuMTkxIDI2NC45MjQgMTAzLjk5MCAyNjQuNzc1IDEwMy44NDJDMjY0Ljc3NSAxMDMuODQyIDI2My40NjMgMTAyLjUxOCAyNjMuNDYzIDEwMi41MThDMjYzLjM2NCAxMDIuNDIwIDI2My4yMzAgMTAyLjM2NCAyNjMuMDkxIDEwMi4zNjRDMjYzLjA5MSAxMDIuMzY0IDI1OC40MTAgMTAyLjM2NCAyNTguNDEwIDEwMi4zNjRDMjU4LjI2NSAxMDIuMzY0IDI1OC4xNDYgMTAyLjQ4MiAyNTguMTQ2IDEwMi42MjdDMjU4LjE0NiAxMDIuNjI3IDI1OC4xNDYgMTExLjU4MiAyNTguMTQ2IDExMS41ODJDMjU4LjE0NiAxMTEuNzI3IDI1OC4yNjUgMTExLjg0NiAyNTguNDEwIDExMS44NDZDMjU4LjQxMCAxMTEuODQ2IDI1OS42NjggMTExLjg0NiAyNTkuNjY4IDExMS44NDZDMjU5LjgxMyAxMTEuODQ2IDI1OS45MzIgMTExLjcyNyAyNTkuOTMyIDExMS41ODJDMjU5LjkzMiAxMTEuNTgyIDI1OS45MzIgMTA0LjExNCAyNTkuOTMyIDEwNC4xMTRDMjU5LjkzMiAxMDQuMDQxIDI1OS45OTAgMTAzLjk4MiAyNjAuMDYzIDEwMy45ODJDMjYwLjA2MyAxMDMuOTgyIDI2Mi4yMzEgMTAzLjk4MiAyNjIuMjMxIDEwMy45ODJDMjYyLjMwMSAxMDMuOTgyIDI2Mi4zNjggMTA0LjAxMCAyNjIuNDE3IDEwNC4wNTlDMjYyLjQxNyAxMDQuMDU5IDI2My4wNjcgMTA0LjcwOSAyNjMuMDY3IDEwNC43MDlDMjYzLjE2NiAxMDQuODA3IDI2My4yMjIgMTA0Ljk0MiAyNjMuMjIyIDEwNS4wODJDMjYzLjIyMiAxMDUuMDgyIDI2My4yMjIgMTA1Ljk1NSAyNjMuMjIyIDEwNS45NTVDMjYzLjIyMiAxMDYuMDk1IDI2My4xNjYgMTA2LjIyOCAyNjMuMDY3IDEwNi4zMjhDMjYzLjA2NyAxMDYuMzI4IDI2Mi40MTcgMTA2Ljk3NyAyNjIuNDE3IDEwNi45NzdDMjYyLjM2OCAxMDcuMDI3IDI2Mi4zMDEgMTA3LjA1NSAyNjIuMjMxIDEwNy4wNTVDMjYyLjIzMSAxMDcuMDU1IDI2MC42NTggMTA3LjA1NSAyNjAuNjU4IDEwNy4wNTVDMjYwLjU4NiAxMDcuMDU1IDI2MC41MjYgMTA3LjExMyAyNjAuNTI2IDEwNy4xODZDMjYwLjUyNiAxMDcuMTg2IDI2MC41MjYgMTA4LjU0MSAyNjAuNTI2IDEwOC41NDFDMjYwLjUyNiAxMDguNjE0IDI2MC41ODYgMTA4LjY3MyAyNjAuNjU4IDEwOC42NzNDMjYwLjY1OCAxMDguNjczIDI2MS45NDIgMTA4LjY3MyAyNjEuOTQyIDEwOC42NzNDMjYyLjA0MyAxMDguNjczIDI2Mi4xMzcgMTA4LjczMCAyNjIuMTc4IDEwOC44MjBDMjYyLjE3OCAxMDguODIwIDI2My40ODMgMTExLjY5NyAyNjMuNDgzIDExMS42OTdDMjYzLjUyOCAxMTEuNzg4IDI2My42MjAgMTExLjg0NiAyNjMuNzIxIDExMS44NDZDMjYzLjcyMSAxMTEuODQ2IDI2NS4xNTQgMTExLjg0NiAyNjUuMTU0IDExMS44NDZDMjY1LjMzMyAxMTEuODQ2IDI2NS40MjQgMTExLjY4MCAyNjUuMzQwIDExMS41MDdaTTI4OC4zNTQgMTA5LjU2MkMyODguMzU0IDEwOS41NjIgMjg5LjUxNyAxMTEuNTgyIDI4OS41MTcgMTExLjU4MkMyODkuNjA3IDExMS43NDAgMjg5LjY4OCAxMTEuODQ2IDI4OS45MDggMTExLjg0NkMyODkuOTA4IDExMS44NDYgMjkxLjI4OSAxMTEuODQ2IDI5MS4yODkgMTExLjg0NkMyOTEuNDkwIDExMS44NDYgMjkxLjU3OSAxMTEuNjQ0IDI5MS40ODAgMTExLjQ3M0MyOTEuNDgwIDExMS40NzMgMjg5LjM4OSAxMDcuODUwIDI4OS4zODkgMTA3Ljg1MEMyODkuMzM4IDEwNy43NjEgMjg5LjI1NSAxMDcuNzYxIDI4OS4yMDQgMTA3Ljg0OEMyODkuMjA0IDEwNy44NDggMjg4LjM0NCAxMDkuMzM1IDI4OC4zNDQgMTA5LjMzNUMyODguMzAwIDEwOS40MTEgMjg4LjI5OSAxMDkuNDY3IDI4OC4zNTQgMTA5LjU2MlpNMjg4LjM0NCAxMDQuODc0QzI4OC4zNDQgMTA0Ljg3NCAyODkuMjA0IDEwNi4zNjEgMjg5LjIwNCAxMDYuMzYxQzI4OS4yNTUgMTA2LjQ0OSAyODkuMzM4IDEwNi40NDkgMjg5LjM4OSAxMDYuMzU5QzI4OS4zODkgMTA2LjM1OSAyOTEuNDgwIDEwMi43MzYgMjkxLjQ4MCAxMDIuNzM2QzI5MS41NzkgMTAyLjU2NSAyOTEuNDkwIDEwMi4zNjQgMjkxLjI4OSAxMDIuMzY0QzI5MS4yODkgMTAyLjM2NCAyODkuOTA4IDEwMi4zNjQgMjg5LjkwOCAxMDIuMzY0QzI4OS42ODggMTAyLjM2NCAyODkuNjA3IDEwMi40NzAgMjg5LjUxNyAxMDIuNjI3QzI4OS41MTcgMTAyLjYyNyAyODguMzU0IDEwNC42NDcgMjg4LjM1NCAxMDQuNjQ3QzI4OC4yOTkgMTA0Ljc0MiAyODguMzAwIDEwNC43OTkgMjg4LjM0NCAxMDQuODc0Wk0yNzguOTM2IDEwNC44NTVDMjc4LjkzNiAxMDQuNzE2IDI3OC44ODAgMTA0LjU4MiAyNzguNzgxIDEwNC40ODNDMjc4Ljc4MSAxMDQuNDgzIDI3OC40MzUgMTA0LjEzNyAyNzguNDM1IDEwNC4xMzdDMjc4LjMzNiAxMDQuMDM4IDI3OC4yMDIgMTAzLjk4MiAyNzguMDYyIDEwMy45ODJDMjc4LjA2MiAxMDMuOTgyIDI3NS44ODUgMTAzLjk4MiAyNzUuODg1IDEwMy45ODJDMjc1LjgxMSAxMDMuOTgyIDI3NS43NTMgMTA0LjA0MSAyNzUuNzUzIDEwNC4xMTRDMjc1Ljc1MyAxMDQuMTE0IDI3NS43NTMgMTEwLjA5NiAyNzUuNzUzIDExMC4wOTZDMjc1Ljc1MyAxMTAuMTY4IDI3NS44MTEgMTEwLjIyNiAyNzUuODg1IDExMC4yMjZDMjc1Ljg4NSAxMTAuMjI2IDI3OC4wODkgMTEwLjIyNiAyNzguMDg5IDExMC4yMjZDMjc4LjIyOCAxMTAuMjI2IDI3OC4zNjIgMTEwLjE3MiAyNzguNDYyIDExMC4wNzNDMjc4LjQ2MiAxMTAuMDczIDI3OC44NDQgMTA5LjY5MCAyNzguODQ0IDEwOS42OTBDMjc4Ljk0MiAxMDkuNTkyIDI3OC45OTggMTA5LjQ1OCAyNzguOTk4IDEwOS4zMThDMjc4Ljk5OCAxMDkuMzE4IDI3OC45OTggMTA4Ljc4NSAyNzguOTk4IDEwOC43ODVDMjc4Ljk5OCAxMDguNjQ1IDI3OC45NDIgMTA4LjUxMiAyNzguODQ0IDEwOC40MTNDMjc4Ljg0NCAxMDguNDEzIDI3OC40OTcgMTA4LjA2NiAyNzguNDk3IDEwOC4wNjZDMjc4LjM5OCAxMDcuOTY4IDI3OC4yNjUgMTA3LjkxMiAyNzguMTI1IDEwNy45MTJDMjc4LjEyNSAxMDcuOTEyIDI3Ni40NzkgMTA3LjkxMiAyNzYuNDc5IDEwNy45MTJDMjc2LjQwNiAxMDcuOTEyIDI3Ni4zNDggMTA3Ljg1MyAyNzYuMzQ4IDEwNy43ODBDMjc2LjM0OCAxMDcuNzgwIDI3Ni4zNDggMTA2LjQyOSAyNzYuMzQ4IDEwNi40MjlDMjc2LjM0OCAxMDYuMzU2IDI3Ni40MDYgMTA2LjI5NyAyNzYuNDc5IDEwNi4yOTdDMjc2LjQ3OSAxMDYuMjk3IDI3OC4wMjcgMTA2LjI5NyAyNzguMDI3IDEwNi4yOTdDMjc4LjE2NyAxMDYuMjk3IDI3OC4zMDEgMTA2LjI0MiAyNzguMzk5IDEwNi4xNDJDMjc4LjM5OSAxMDYuMTQyIDI3OC43ODEgMTA1Ljc2MSAyNzguNzgxIDEwNS43NjFDMjc4Ljg4MCAxMDUuNjYyIDI3OC45MzYgMTA1LjUyOCAyNzguOTM2IDEwNS4zODlDMjc4LjkzNiAxMDUuMzg5IDI3OC45MzYgMTA0Ljg1NSAyNzguOTM2IDEwNC44NTVaTTI4MC44NDAgMTA4LjQ0OUMyODAuODQwIDEwOC40NDkgMjgwLjg0MCAxMDkuOTMzIDI4MC44NDAgMTA5LjkzM0MyODAuODQwIDExMC4xNDIgMjgwLjc1NyAxMTAuMzQ0IDI4MC42MDggMTEwLjQ5MUMyODAuNjA4IDExMC40OTEgMjc5LjQwOSAxMTEuNjkxIDI3OS40MDkgMTExLjY5MUMyNzkuMzExIDExMS43OTAgMjc5LjE3NyAxMTEuODQ2IDI3OS4wMzcgMTExLjg0NkMyNzkuMDM3IDExMS44NDYgMjc0LjIzMSAxMTEuODQ2IDI3NC4yMzEgMTExLjg0NkMyNzQuMDg2IDExMS44NDYgMjczLjk2OCAxMTEuNzI3IDI3My45NjggMTExLjU4MkMyNzMuOTY4IDExMS41ODIgMjczLjk2OCAxMDIuNjI3IDI3My45NjggMTAyLjYyN0MyNzMuOTY4IDEwMi40ODIgMjc0LjA4NiAxMDIuMzY0IDI3NC4yMzEgMTAyLjM2NEMyNzQuMjMxIDEwMi4zNjQgMjc4LjkxOCAxMDIuMzY0IDI3OC45MTggMTAyLjM2NEMyNzkuMDU4IDEwMi4zNjQgMjc5LjE5MSAxMDIuNDIwIDI3OS4yOTAgMTAyLjUxOEMyNzkuMjkwIDEwMi41MTggMjgwLjQ4OSAxMDMuNzE4IDI4MC40ODkgMTAzLjcxOEMyODAuNjM4IDEwMy44NjYgMjgwLjcyMSAxMDQuMDY2IDI4MC43MjEgMTA0LjI3NkMyODAuNzIxIDEwNC4yNzYgMjgwLjcyMSAxMDUuNzc5IDI4MC43MjEgMTA1Ljc3OUMyODAuNzIxIDEwNS45ODggMjgwLjYzOCAxMDYuMTg5IDI4MC40ODkgMTA2LjMzN0MyODAuNDg5IDEwNi4zMzcgMjc5Ljg2NSAxMDYuOTYyIDI3OS44NjUgMTA2Ljk2MkMyNzkuODAwIDEwNy4wMjcgMjc5LjgwMCAxMDcuMDgyIDI3OS44NjUgMTA3LjE0N0MyNzkuODY1IDEwNy4xNDcgMjgwLjYwOCAxMDcuODkwIDI4MC42MDggMTA3Ljg5MEMyODAuNzU3IDEwOC4wMzkgMjgwLjg0MCAxMDguMjQwIDI4MC44NDAgMTA4LjQ0OVpNMjgzLjYyNSAxMDIuNjI3QzI4My42MjUgMTAyLjQ4MiAyODMuNTA3IDEwMi4zNjQgMjgzLjM2MSAxMDIuMzY0QzI4My4zNjEgMTAyLjM2NCAyODIuMTAzIDEwMi4zNjQgMjgyLjEwMyAxMDIuMzY0QzI4MS45NTggMTAyLjM2NCAyODEuODQwIDEwMi40ODIgMjgxLjg0MCAxMDIuNjI3QzI4MS44NDAgMTAyLjYyNyAyODEuODQwIDExMS41ODIgMjgxLjg0MCAxMTEuNTgyQzI4MS44NDAgMTExLjcyNiAyODEuOTU4IDExMS44NDYgMjgyLjEwMyAxMTEuODQ2QzI4Mi4xMDMgMTExLjg0NiAyODMuMzYxIDExMS44NDYgMjgzLjM2MSAxMTEuODQ2QzI4My41MDcgMTExLjg0NiAyODMuNjI1IDExMS43MjYgMjgzLjYyNSAxMTEuNTgyQzI4My42MjUgMTExLjU4MiAyODMuNjI1IDEwMi42MjcgMjgzLjYyNSAxMDIuNjI3Wk0yNjYuMjM2IDEwMi4zNjRDMjY2LjIzNiAxMDIuMzY0IDI2Ny40OTUgMTAyLjM2NCAyNjcuNDk1IDEwMi4zNjRDMjY3LjY0MSAxMDIuMzY0IDI2Ny43NTkgMTAyLjQ4MiAyNjcuNzU5IDEwMi42MjdDMjY3Ljc1OSAxMDIuNjI3IDI2Ny43NTkgMTA5LjE0MCAyNjcuNzU5IDEwOS4xNDBDMjY3Ljc1OSAxMDkuMjc5IDI2Ny44MTMgMTA5LjQxMyAyNjcuOTEzIDEwOS41MTJDMjY3LjkxMyAxMDkuNTEyIDI2OC40NzQgMTEwLjA3MyAyNjguNDc0IDExMC4wNzNDMjY4LjU3MiAxMTAuMTcyIDI2OC43MDYgMTEwLjIyNiAyNjguODQ2IDExMC4yMjZDMjY4Ljg0NiAxMTAuMjI2IDI2OS45NzIgMTEwLjIyNiAyNjkuOTcyIDExMC4yMjZDMjcwLjExMSAxMTAuMjI2IDI3MC4yNDUgMTEwLjE3MiAyNzAuMzQ1IDExMC4wNzNDMjcwLjM0NSAxMTAuMDczIDI3MC45MDUgMTA5LjUxMiAyNzAuOTA1IDEwOS41MTJDMjcxLjAwNCAxMDkuNDEzIDI3MS4wNjAgMTA5LjI3OSAyNzEuMDYwIDEwOS4xNDBDMjcxLjA2MCAxMDkuMTQwIDI3MS4wNjAgMTAyLjYyNyAyNzEuMDYwIDEwMi42MjdDMjcxLjA2MCAxMDIuNDgyIDI3MS4xNzggMTAyLjM2NCAyNzEuMzIyIDEwMi4zNjRDMjcxLjMyMiAxMDIuMzY0IDI3Mi41ODEgMTAyLjM2NCAyNzIuNTgxIDEwMi4zNjRDMjcyLjcyNyAxMDIuMzY0IDI3Mi44NDUgMTAyLjQ4MiAyNzIuODQ1IDEwMi42MjdDMjcyLjg0NSAxMDIuNjI3IDI3Mi44NDUgMTA5Ljc4MCAyNzIuODQ1IDEwOS43ODBDMjcyLjg0NSAxMDkuOTIwIDI3Mi43ODkgMTEwLjA1NCAyNzIuNjkwIDExMC4xNTJDMjcyLjY5MCAxMTAuMTUyIDI3MS4xNTEgMTExLjY5MSAyNzEuMTUxIDExMS42OTFDMjcxLjA1MyAxMTEuNzkwIDI3MC45MTkgMTExLjg0NiAyNzAuNzc5IDExMS44NDZDMjcwLjc3OSAxMTEuODQ2IDI2OC4wMzggMTExLjg0NiAyNjguMDM4IDExMS44NDZDMjY3Ljg5OCAxMTEuODQ2IDI2Ny43NjUgMTExLjc5MCAyNjcuNjY2IDExMS42OTFDMjY3LjY2NiAxMTEuNjkxIDI2Ni4xMjggMTEwLjE1MiAyNjYuMTI4IDExMC4xNTJDMjY2LjAyOSAxMTAuMDU0IDI2NS45NzQgMTA5LjkyMCAyNjUuOTc0IDEwOS43ODBDMjY1Ljk3NCAxMDkuNzgwIDI2NS45NzQgMTAyLjYyNyAyNjUuOTc0IDEwMi42MjdDMjY1Ljk3NCAxMDIuNDgyIDI2Ni4wOTEgMTAyLjM2NCAyNjYuMjM2IDEwMi4zNjRaIiBmaWxsPSIjMDcxQjUzIj48L3BhdGg+CjxwYXRoIGQ9Ik0yNTMuMDU3IDEwMy43NTNDMjUzLjA1NyAxMDMuNzUzIDI1Mi4wNDUgMTA2LjcyNiAyNTIuMDQ1IDEwNi43MjZDMjUyLjA0NSAxMDYuNzI2IDI1NC4wNTUgMTA2LjcyNiAyNTQuMDU1IDEwNi43MjZDMjU0LjA1NSAxMDYuNzI2IDI1My4wNTcgMTAzLjc1MyAyNTMuMDU3IDEwMy43NTNaTTI1MC4wMzAgMTA5LjYwMkMyNTAuMDMwIDEwOS42MDIgMjUyLjUxMCAxMDIuMzYzIDI1Mi41MTAgMTAyLjM2M0MyNTIuNTEwIDEwMi4zNjMgMjUzLjYwMCAxMDIuMzYzIDI1My42MDAgMTAyLjM2M0MyNTMuNjAwIDEwMi4zNjMgMjU2LjA3OCAxMDkuNjAyIDI1Ni4wNzggMTA5LjYwMkMyNTYuMDc4IDEwOS42MDIgMjU1LjAzNyAxMDkuNjAyIDI1NS4wMzcgMTA5LjYwMkMyNTUuMDM3IDEwOS42MDIgMjU0LjM5NCAxMDcuNzE5IDI1NC4zOTQgMTA3LjcxOUMyNTQuMzk0IDEwNy43MTkgMjUxLjcwNiAxMDcuNzE5IDI1MS43MDYgMTA3LjcxOUMyNTEuNzA2IDEwNy43MTkgMjUxLjA3MSAxMDkuNjAyIDI1MS4wNzEgMTA5LjYwMkMyNTEuMDcxIDEwOS42MDIgMjUwLjAzMCAxMDkuNjAyIDI1MC4wMzAgMTA5LjYwMloiIGZpbGw9IiMwNzFCNTMiPjwvcGF0aD4KPHBhdGggZD0iTTI0OS45NzUgMTE2LjU5OEMyNDkuOTc1IDExNS41MDYgMjUwLjMzNiAxMTQuNTgwIDI1MS4wNjAgMTEzLjgyMEMyNTEuNzgyIDExMy4wNjEgMjUyLjY4NSAxMTIuNjgxIDI1My43NjggMTEyLjY4MUMyNTQuMzM2IDExMi42ODEgMjU0Ljg4MCAxMTIuODA2IDI1NS40MDIgMTEzLjA1NkMyNTUuOTI0IDExMy4zMDUgMjU2LjM1OSAxMTMuNjU2IDI1Ni43MDkgMTE0LjExMUMyNTYuNzA5IDExNC4xMTEgMjU1Ljk5NiAxMTQuODE3IDI1NS45OTYgMTE0LjgxN0MyNTUuNDYyIDExNC4wNzAgMjU0Ljc1MyAxMTMuNjk2IDI1My44NzIgMTEzLjY5NkMyNTIuOTkwIDExMy42OTYgMjUyLjI5OSAxMTMuOTcwIDI1MS43OTcgMTE0LjUxNUMyNTEuMjk1IDExNS4wNTggMjUxLjA0MyAxMTUuNzQ4IDI1MS4wMzkgMTE2LjU4NEMyNTEuMDM5IDExNy40MjAgMjUxLjI5NSAxMTguMTEwIDI1MS44MDcgMTE4LjY1NkMyNTIuMzE4IDExOS4yMDMgMjUzLjAyMCAxMTkuNDc1IDI1My45MTEgMTE5LjQ3NUMyNTQuODAzIDExOS40NzUgMjU1LjUxNiAxMTkuMTAyIDI1Ni4wNTEgMTE4LjM1NUMyNTYuMDUxIDExOC4zNTUgMjU2Ljc1OSAxMTkuMDYxIDI1Ni43NTkgMTE5LjA2MUMyNTYuNDA5IDExOS41MTYgMjU1Ljk3MyAxMTkuODY4IDI1NS40NTEgMTIwLjExN0MyNTQuOTMwIDEyMC4zNjYgMjU0LjM4NSAxMjAuNDkxIDI1My44MTcgMTIwLjQ5MUMyNTIuNzA4IDEyMC40OTEgMjUxLjc5MCAxMjAuMTE2IDI1MS4wNjQgMTE5LjM2N0MyNTAuMzM4IDExOC42MTcgMjQ5Ljk3NSAxMTcuNjk0IDI0OS45NzUgMTE2LjU5OFoiIGZpbGw9IiMwNzFCNTMiPjwvcGF0aD4KPHBhdGggZD0iTTI1OC42NTYgMTE2Ljc4MkMyNTguMzk4IDExNy4wNzkgMjU4LjI2OSAxMTcuNDU0IDI1OC4yNjkgMTE3LjkwNkMyNTguMjY5IDExOC4zNTggMjU4LjM5OCAxMTguNzMyIDI1OC42NTYgMTE5LjAzMEMyNTguOTE0IDExOS4zMjcgMjU5LjI3NiAxMTkuNDc1IDI1OS43NDIgMTE5LjQ3NUMyNjAuMjA5IDExOS40NzUgMjYwLjU3MCAxMTkuMzI3IDI2MC44MjkgMTE5LjAzMEMyNjEuMDg3IDExOC43MzIgMjYxLjIxNiAxMTguMzU4IDI2MS4yMTYgMTE3LjkwNkMyNjEuMjE2IDExNy40NTQgMjYxLjA4NyAxMTcuMDc5IDI2MC44MjkgMTE2Ljc4MkMyNjAuNTcwIDExNi40ODQgMjYwLjIwOSAxMTYuMzM1IDI1OS43NDIgMTE2LjMzMUMyNTkuMjc2IDExNi4zMzUgMjU4LjkxNCAxMTYuNDg0IDI1OC42NTYgMTE2Ljc4MlpNMjU3LjI3MyAxMTcuOTA2QzI1Ny4yNzcgMTE3LjE4OSAyNTcuNTIxIDExNi41OTcgMjU4LjAwNyAxMTYuMTI4QzI1OC40OTMgMTE1LjY1OSAyNTkuMDcyIDExNS40MjMgMjU5Ljc0NSAxMTUuNDIwQzI2MC40MTggMTE1LjQyMCAyNjAuOTk3IDExNS42NTQgMjYxLjQ4MiAxMTYuMTIzQzI2MS45NjggMTE2LjU4OSAyNjIuMjExIDExNy4xODEgMjYyLjIxMSAxMTcuOTAxQzI2Mi4yMTEgMTE4LjYyMSAyNjEuOTY5IDExOS4yMTUgMjYxLjQ4NSAxMTkuNjgzQzI2MS4wMDEgMTIwLjE1MiAyNjAuNDIwIDEyMC4zODcgMjU5Ljc0MiAxMjAuMzg3QzI1OS4wNjQgMTIwLjM4NyAyNTguNDg0IDEyMC4xNTIgMjU4LjAwMiAxMTkuNjgzQzI1Ny41MTkgMTE5LjIxNSAyNTcuMjc3IDExOC42MjIgMjU3LjI3MyAxMTcuOTA2WiIgZmlsbD0iIzA3MUI1MyI+PC9wYXRoPgo8cGF0aCBkPSJNMjY4LjI4OCAxMTUuNDIwQzI2OC44MzIgMTE1LjQyMCAyNjkuMjU0IDExNS41NzcgMjY5LjU1MyAxMTUuODkwQzI2OS44NTIgMTE2LjIwNCAyNzAuMDAyIDExNi42MjIgMjcwLjAwNiAxMTcuMTQzQzI3MC4wMDYgMTE3LjE0MyAyNzAuMDA2IDEyMC4yODggMjcwLjAwNiAxMjAuMjg4QzI3MC4wMDYgMTIwLjI4OCAyNjkuMDEwIDEyMC4yODggMjY5LjAxMCAxMjAuMjg4QzI2OS4wMTAgMTIwLjI4OCAyNjkuMDEwIDExNy4yNDcgMjY5LjAxMCAxMTcuMjQ3QzI2OS4wMTAgMTE2LjY0MCAyNjguNzM4IDExNi4zMzUgMjY4LjE5NiAxMTYuMzMxQzI2Ny44OTggMTE2LjMyOCAyNjcuNjQwIDExNi40MzEgMjY3LjQyMiAxMTYuNjQzQzI2Ny4yMDMgMTE2Ljg1NCAyNjcuMDg5IDExNy4xMDggMjY3LjA3OSAxMTcuNDA1QzI2Ny4wNzkgMTE3LjQwNSAyNjcuMDc5IDEyMC4yODggMjY3LjA3OSAxMjAuMjg4QzI2Ny4wNzkgMTIwLjI4OCAyNjYuMDg0IDEyMC4yODggMjY2LjA4NCAxMjAuMjg4QzI2Ni4wODQgMTIwLjI4OCAyNjYuMDg0IDExNy4yNDcgMjY2LjA4NCAxMTcuMjQ3QzI2Ni4wODQgMTE2LjY0MCAyNjUuODEyIDExNi4zMzUgMjY1LjI2OSAxMTYuMzMxQzI2NC45NzIgMTE2LjMyOCAyNjQuNzEzIDExNi40MzEgMjY0LjQ5NSAxMTYuNjQzQzI2NC4yNzYgMTE2Ljg1NCAyNjQuMTYyIDExNy4xMDggMjY0LjE1MiAxMTcuNDA1QzI2NC4xNTIgMTE3LjQwNSAyNjQuMTUyIDEyMC4yODggMjY0LjE1MiAxMjAuMjg4QzI2NC4xNTIgMTIwLjI4OCAyNjMuMTU3IDEyMC4yODggMjYzLjE1NyAxMjAuMjg4QzI2My4xNTcgMTIwLjI4OCAyNjMuMTU3IDExNS41MTggMjYzLjE1NyAxMTUuNTE4QzI2My4xNTcgMTE1LjUxOCAyNjQuMDUwIDExNS41MTggMjY0LjA1MCAxMTUuNTE4QzI2NC4wNTAgMTE1LjUxOCAyNjQuMTUyIDExNS45MjUgMjY0LjE1MiAxMTUuOTI1QzI2NC4xNTIgMTE1LjkyNSAyNjQuMjAyIDExNS45NzkgMjY0LjIwMiAxMTUuOTc5QzI2NC4yMDIgMTE1Ljk3OSAyNjQuMjUxIDExNS45MjUgMjY0LjI1MSAxMTUuOTI1QzI2NC4zNTAgMTE1Ljc3NiAyNjQuNTA4IDExNS42NTYgMjY0LjcyNSAxMTUuNTYzQzI2NC45NDEgMTE1LjQ3MiAyNjUuMTUzIDExNS40MjMgMjY1LjM2MCAxMTUuNDIwQzI2Ni4wOTEgMTE1LjQyMCAyNjYuNTk3IDExNS42OTAgMjY2Ljg4MCAxMTYuMjMyQzI2Ni44ODAgMTE2LjIzMiAyNjcuMTMxIDExNS45MjUgMjY3LjEzMSAxMTUuOTI1QzI2Ny4yNDkgMTE1Ljc3NiAyNjcuNDIwIDExNS42NTYgMjY3LjY0MyAxMTUuNTYzQzI2Ny44NjYgMTE1LjQ3MiAyNjguMDgxIDExNS40MjMgMjY4LjI4OCAxMTUuNDIwWiIgZmlsbD0iIzA3MUI1MyI+PC9wYXRoPgo8cGF0aCBkPSJNMjcyLjU1MCAxMTYuNzkyQzI3Mi4yOTAgMTE3LjA5NiAyNzIuMTU5IDExNy40NjcgMjcyLjE1OSAxMTcuOTA2QzI3Mi4xNTkgMTE4LjM0NSAyNzIuMjgzIDExOC43MTcgMjcyLjUyOSAxMTkuMDIwQzI3Mi43NzUgMTE5LjMyNCAyNzMuMTIyIDExOS40NzUgMjczLjU2OCAxMTkuNDc1QzI3NC4wMTUgMTE5LjQ3NSAyNzQuMzY3IDExOS4zMjcgMjc0LjYyNSAxMTkuMDMwQzI3NC44ODMgMTE4LjczMiAyNzUuMDEyIDExOC4zNTggMjc1LjAxMiAxMTcuOTA2QzI3NS4wMTIgMTE3LjQ1NCAyNzQuODgzIDExNy4wNzkgMjc0LjYyNSAxMTYuNzgyQzI3NC4zNjcgMTE2LjQ4NCAyNzQuMDE1IDExNi4zMzUgMjczLjU2OCAxMTYuMzMxQzI3My4xNTAgMTE2LjMzNSAyNzIuODExIDExNi40ODggMjcyLjU1MCAxMTYuNzkyWk0yNzMuNTg4IDEyMC4zODdDMjczLjA0NiAxMjAuMzg3IDI3Mi41OTAgMTIwLjIwMiAyNzIuMjE5IDExOS44MzJDMjcyLjIxOSAxMTkuODMyIDI3Mi4xNTkgMTE5Ljg4MiAyNzIuMTU5IDExOS44ODJDMjcyLjE1OSAxMTkuODgyIDI3Mi4xNTkgMTIyLjQzNiAyNzIuMTU5IDEyMi40MzZDMjcyLjE1OSAxMjIuNDM2IDI3MS4xNjQgMTIyLjQzNiAyNzEuMTY0IDEyMi40MzZDMjcxLjE2NCAxMjIuNDM2IDI3MS4xNjQgMTE1LjUxOCAyNzEuMTY0IDExNS41MThDMjcxLjE2NCAxMTUuNTE4IDI3Mi4xNTkgMTE1LjUxOCAyNzIuMTU5IDExNS41MThDMjcyLjE1OSAxMTUuNTE4IDI3Mi4xNTkgMTE1LjkyNSAyNzIuMTU5IDExNS45MjVDMjcyLjE1OSAxMTUuOTI1IDI3Mi4yMTkgMTE1Ljk3OSAyNzIuMjE5IDExNS45NzlDMjcyLjU2MCAxMTUuNjA2IDI3My4wNDMgMTE1LjQyMCAyNzMuNjY4IDExNS40MjBDMjc0LjI4NCAxMTUuNDIwIDI3NC44MjggMTE1LjY1MiAyNzUuMzAwIDExNi4xMThDMjc1Ljc3MSAxMTYuNTgwIDI3Ni4wMDggMTE3LjE3NSAyNzYuMDA4IDExNy45MDFDMjc2LjAwOCAxMTguNjI3IDI3NS43NzMgMTE5LjIyMyAyNzUuMzA1IDExOS42ODhDMjc0LjgzNiAxMjAuMTU0IDI3NC4yNjQgMTIwLjM4NyAyNzMuNTg4IDEyMC4zODdaIiBmaWxsPSIjMDcxQjUzIj48L3BhdGg+CjxwYXRoIGQ9Ik0yODAuMTY2IDExOS4wMjBDMjgwLjQ0NCAxMTguNzE3IDI4MC41ODMgMTE4LjM0NSAyODAuNTgzIDExNy45MDZDMjgwLjU4MyAxMTcuNDY3IDI4MC40NDQgMTE3LjA5NiAyODAuMTY2IDExNi43OTJDMjc5Ljg4OSAxMTYuNDg4IDI3OS41MjYgMTE2LjMzNSAyNzkuMDgwIDExNi4zMzFDMjc4LjYzNCAxMTYuMzMxIDI3OC4yNzkgMTE2LjQ3OSAyNzguMDE5IDExNi43NzZDMjc3Ljc1NyAxMTcuMDcwIDI3Ny42MjcgMTE3LjQ0NSAyNzcuNjI3IDExNy45MDFDMjc3LjYyNyAxMTguMzU2IDI3Ny43NTcgMTE4LjczMiAyNzguMDE5IDExOS4wMzBDMjc4LjI3OSAxMTkuMzI3IDI3OC42MzQgMTE5LjQ3NSAyNzkuMDgwIDExOS40NzVDMjc5LjUyNiAxMTkuNDc1IDI3OS44ODkgMTE5LjMyNCAyODAuMTY2IDExOS4wMjBaTTI3OC45ODcgMTE1LjQyMEMyNzkuNjA5IDExNS40MjAgMjgwLjA5MCAxMTUuNjA2IDI4MC40MzAgMTE1Ljk3OUMyODAuNDMwIDExNS45NzkgMjgwLjQ4MyAxMTUuOTI1IDI4MC40ODMgMTE1LjkyNUMyODAuNDgzIDExNS45MjUgMjgwLjU4MyAxMTUuNTE4IDI4MC41ODMgMTE1LjUxOEMyODAuNTgzIDExNS41MTggMjgxLjU3OCAxMTUuNTE4IDI4MS41NzggMTE1LjUxOEMyODEuNTc4IDExNS41MTggMjgxLjU3OCAxMjAuMjg4IDI4MS41NzggMTIwLjI4OEMyODEuNTc4IDEyMC4yODggMjgwLjU4MyAxMjAuMjg4IDI4MC41ODMgMTIwLjI4OEMyODAuNTgzIDEyMC4yODggMjgwLjQ4MyAxMTkuODgyIDI4MC40ODMgMTE5Ljg4MkMyODAuNDgzIDExOS44ODIgMjgwLjQzMCAxMTkuODMyIDI4MC40MzAgMTE5LjgzMkMyODAuMDU5IDEyMC4yMDIgMjc5LjYwMyAxMjAuMzg3IDI3OS4wNjEgMTIwLjM4N0MyNzguMzg3IDEyMC4zODcgMjc3LjgxNSAxMjAuMTU0IDI3Ny4zNDYgMTE5LjY4OEMyNzYuODc2IDExOS4yMjMgMjc2LjY0MCAxMTguNjI5IDI3Ni42MzYgMTE3LjkwNkMyNzYuNjMzIDExNy4xODIgMjc2Ljg2OCAxMTYuNTg3IDI3Ny4zNDMgMTE2LjExOEMyNzcuODE2IDExNS42NDkgMjc4LjM2NSAxMTUuNDE3IDI3OC45ODcgMTE1LjQyMFoiIGZpbGw9IiMwNzFCNTMiPjwvcGF0aD4KPHBhdGggZD0iTTI4Mi43MjMgMTIwLjI4OEMyODIuNzIzIDEyMC4yODggMjgyLjcyMyAxMTUuNTE4IDI4Mi43MjMgMTE1LjUxOEMyODIuNzIzIDExNS41MTggMjgzLjYxNiAxMTUuNTE4IDI4My42MTYgMTE1LjUxOEMyODMuNjE2IDExNS41MTggMjgzLjcxOCAxMTUuOTI1IDI4My43MTggMTE1LjkyNUMyODMuNzE4IDExNS45MjUgMjgzLjc2OCAxMTUuOTc5IDI4My43NjggMTE1Ljk3OUMyODMuNzY4IDExNS45NzkgMjgzLjgxNiAxMTUuOTI1IDI4My44MTYgMTE1LjkyNUMyODMuOTE1IDExNS43NzYgMjg0LjA3MyAxMTUuNjU2IDI4NC4yOTAgMTE1LjU2M0MyODQuNTA3IDExNS40NzIgMjg0LjcxOSAxMTUuNDIzIDI4NC45MjYgMTE1LjQyMEMyODUuNTIwIDExNS40MjAgMjg1Ljk4OCAxMTUuNTk5IDI4Ni4zMzAgMTE1Ljk2MEMyODYuNjcyIDExNi4zMTkgMjg2Ljg0NCAxMTYuNzgyIDI4Ni44NDggMTE3LjM0N0MyODYuODQ4IDExNy4zNDcgMjg2Ljg0OCAxMjAuMjg4IDI4Ni44NDggMTIwLjI4OEMyODYuODQ4IDEyMC4yODggMjg1Ljg1MiAxMjAuMjg4IDI4NS44NTIgMTIwLjI4OEMyODUuODUyIDEyMC4yODggMjg1Ljg1MiAxMTcuMzQ3IDI4NS44NTIgMTE3LjM0N0MyODUuODE5IDExNi42NzAgMjg1LjQ3OSAxMTYuMzMxIDI4NC44MzQgMTE2LjMzMUMyODQuNTM2IDExNi4zMjggMjg0LjI3OCAxMTYuNDMxIDI4NC4wNjEgMTE2LjY0M0MyODMuODQyIDExNi44NTQgMjgzLjcyOCAxMTcuMTA4IDI4My43MTggMTE3LjQwNUMyODMuNzE4IDExNy40MDUgMjgzLjcxOCAxMjAuMjg4IDI4My43MTggMTIwLjI4OEMyODMuNzE4IDEyMC4yODggMjgyLjcyMyAxMjAuMjg4IDI4Mi43MjMgMTIwLjI4OFoiIGZpbGw9IiMwNzFCNTMiPjwvcGF0aD4KPHBhdGggZD0iTTI4OS40NjIgMTE4LjM4MUMyODkuNDYyIDExOC4zODEgMjkwLjUyNiAxMTUuNTE4IDI5MC41MjYgMTE1LjUxOEMyOTAuNTI2IDExNS41MTggMjkxLjU0MiAxMTUuNTE4IDI5MS41NDIgMTE1LjUxOEMyOTEuNTQyIDExNS41MTggMjg5LjAwNyAxMjIuMzE4IDI4OS4wMDcgMTIyLjMxOEMyODkuMDA3IDEyMi4zMTggMjg3Ljk5MSAxMjIuMzE4IDI4Ny45OTEgMTIyLjMxOEMyODcuOTkxIDEyMi4zMTggMjg4Ljk4NiAxMTkuNjU5IDI4OC45ODYgMTE5LjY1OUMyODguOTg2IDExOS42NTkgMjg3LjM4MiAxMTUuNTE4IDI4Ny4zODIgMTE1LjUxOEMyODcuMzgyIDExNS41MTggMjg4LjQwNyAxMTUuNTE4IDI4OC40MDcgMTE1LjUxOEMyODguNDA3IDExNS41MTggMjg5LjQ2MiAxMTguMzgxIDI4OS40NjIgMTE4LjM4MVoiIGZpbGw9IiMwNzFCNTMiPjwvcGF0aD4KPC9zdmc+" alt="MCA linear motion robotics, a Rubix company">
+    <div class="titel-blok">
+      <div class="titel" id="schermTitel">Spindel voorselectie</div>
+      <div class="versie" id="toolVersie">v1.70 · 27-11-2026</div>
+    </div>
   </div>
   <div class="topbar-rechts">
   <div class="acties">
-    <button type="button" class="knop knop-reset" id="btnFeedback" title="Stuur feedback over deze tool per e-mail">Feedback</button>
+    <button type="button" class="mca-btn mca-btn--outline mca-btn--sm knop knop-reset" id="btnFeedback" title="Stuur feedback over deze tool per e-mail">Feedback</button>
   </div>
   <div class="acties" id="actiesWizard">
-    <button type="button" class="knop knop-reset" id="btnSlaWizardOver">Sla wizard over →</button>
+    <button type="button" class="mca-btn mca-btn--outline mca-btn--sm knop knop-reset" id="btnSlaWizardOver">Sla wizard over →</button>
   </div>
   <div class="acties" id="actiesConfigurator" hidden>
-    <button type="button" class="knop knop-reset" id="btnNaarVoorselectie">← Terug naar voorselectie</button>
-    <button type="button" class="knop knop-reset" id="btnReset" title="Zet de configurator terug op de standaardwaarden">Opnieuw beginnen</button>
-    <button type="button" class="knop knop-offerte" id="btnOfferte">Offerte aanvragen</button>
+    <button type="button" class="mca-btn mca-btn--outline mca-btn--sm knop knop-reset" id="btnNaarVoorselectie">← Terug naar voorselectie</button>
+    <button type="button" class="mca-btn mca-btn--outline mca-btn--sm knop knop-reset" id="btnReset" title="Zet de configurator terug op de standaardwaarden">Opnieuw beginnen</button>
+    <button type="button" class="mca-btn mca-btn--primary mca-btn--sm knop knop-offerte" id="btnOfferte">Offerte aanvragen</button>
   </div>
   </div>
 </header>
@@ -567,7 +738,7 @@ code.bestelcode {
         <div class="kaart-inhoud">
           <div class="bestelcode-rij">
             <code class="bestelcode" id="bestelcodeTekst">—</code>
-            <button type="button" class="knop knop-kopieer" id="btnKopieer">Kopiëren</button>
+            <button type="button" class="mca-btn mca-btn--outline mca-btn--sm knop knop-kopieer" id="btnKopieer">Kopiëren</button>
           </div>
           <p class="badge-aanvraag" id="bestelcodeAanvraag" hidden>Op aanvraag</p>
           <p class="toelichting" id="bestelcodeReferentie"></p>
@@ -608,7 +779,7 @@ code.bestelcode {
 
       <div class="melding kritiek offerte-lengte-waarschuwing" id="offerteLengteKaart" hidden>
         <p id="offerteLengteTekst"></p>
-        <button type="button" class="knop knop-kopieer" id="offerteKopieer">Kopieer volledige tekst</button>
+        <button type="button" class="mca-btn mca-btn--outline mca-btn--sm knop knop-kopieer" id="offerteKopieer">Kopieer volledige tekst</button>
       </div>
 
       <p class="offerte-modal-label">Maattekening (optioneel)</p>
@@ -647,8 +818,8 @@ code.bestelcode {
       </div>
     </div>
     <div class="offerte-modal-voet">
-      <button type="button" class="knop knop-ghost" id="offerteAnnuleren">Annuleren</button>
-      <button type="button" class="knop knop-offerte" id="offerteVersturen">Verstuur aanvraag →</button>
+      <button type="button" class="mca-btn mca-btn--outline knop knop-ghost" id="offerteAnnuleren">Annuleren</button>
+      <button type="button" class="mca-btn mca-btn--primary knop knop-offerte" id="offerteVersturen">Verstuur aanvraag →</button>
     </div>
   </div>
 </div>
@@ -5567,7 +5738,7 @@ var Tekening = (function () {
 
   function maatTekst(x, y, tekst) {
     return '<text x="' + x + '" y="' + y + '" font-size="10" text-anchor="middle" fill="' + MAAT_KLEUR +
-      '" font-family="Barlow, sans-serif">' + esc(tekst) + '</text>';
+      '" font-family="Fugue, Outfit, sans-serif">' + esc(tekst) + '</text>';
   }
 
   function maatLijn(x1, y1, x2, y2, dikte, pijlen) {
@@ -10157,7 +10328,7 @@ var Afbeeldingen = (function () {
         var tdWeg = document.createElement('td');
         var weg = document.createElement('button');
         weg.type = 'button';
-        weg.className = 'knop knop-ghost profiel-weg';
+        weg.className = 'mca-btn mca-btn--outline mca-btn--sm knop knop-ghost profiel-weg';
         weg.textContent = '✕';
         weg.setAttribute('aria-label', 'Fase ' + (i + 1) + ' verwijderen');
         weg.addEventListener('click', function () { staat.rijen.splice(i, 1); teken(); meld(); });
@@ -10173,7 +10344,7 @@ var Afbeeldingen = (function () {
       knoppen.className = 'profiel-knoppen';
       var erbij = document.createElement('button');
       erbij.type = 'button';
-      erbij.className = 'knop knop-ghost';
+      erbij.className = 'mca-btn mca-btn--outline knop knop-ghost';
       erbij.id = o.id + '-erbij';
       erbij.textContent = 'Fase toevoegen';
       erbij.disabled = staat.rijen.length >= PROFIEL_MAX_RIJEN;
@@ -10183,7 +10354,7 @@ var Afbeeldingen = (function () {
       knoppen.appendChild(erbij);
       var vul = document.createElement('button');
       vul.type = 'button';
-      vul.className = 'knop knop-ghost';
+      vul.className = 'mca-btn mca-btn--outline knop knop-ghost';
       vul.id = o.id + '-vulin';
       vul.textContent = 'Vul in uit slag, snelheid en versnelling';
       vul.addEventListener('click', function () {
@@ -11676,7 +11847,7 @@ var Afbeeldingen = (function () {
     var knop = document.createElement('button');
     knop.type = 'button';
     knop.id = 'wiz-snelheid-bevestig';
-    knop.className = 'knop knop-ghost';
+    knop.className = 'mca-btn mca-btn--outline knop knop-ghost';
     knop.textContent = 'Bevestig';
     knop.addEventListener('click', bevestig);
     rij.appendChild(knop);
@@ -11838,7 +12009,7 @@ var Afbeeldingen = (function () {
       regelKop.appendChild(titel);
       var wijzig = document.createElement('button');
       wijzig.type = 'button';
-      wijzig.className = 'knop knop-ghost wiz-overzicht-wijzig';
+      wijzig.className = 'mca-btn mca-btn--outline mca-btn--sm knop knop-ghost wiz-overzicht-wijzig';
       wijzig.textContent = 'Wijzig';
       wijzig.setAttribute('aria-label', 'Wijzig stap ' + stap.nummer + ': ' + stap.titel);
       wijzig.addEventListener('click', function () { wizGoTo(stap.index); });
@@ -11869,10 +12040,19 @@ var Afbeeldingen = (function () {
   // FB-016 (v1.65): optioneel een titel boven de tekst.
   function wizAlert(tekst, soort, titel) {
     var div = document.createElement('div');
-    div.className = 'wiz-alert' + (soort ? ' ' + soort : '');
+    // v1.70: mca-alert uit het MCA ontwerpsysteem, met een lijnicoon in plaats van een teken.
+    div.className = 'mca-alert mca-alert--' + (soort === 'info' ? 'info' : soort === 'kritiek' ? 'error' : soort === 'opvallend' ? 'info' : 'warning') +
+      ' wiz-alert' + (soort ? ' ' + soort : '');
+    div.setAttribute('role', soort === 'kritiek' ? 'alert' : 'status');
     var icoon = document.createElement('span');
     icoon.className = 'wiz-alert-icoon';
-    icoon.textContent = soort === 'info' ? 'ℹ' : '⚠';
+    icoon.setAttribute('aria-hidden', 'true');
+    icoon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      (soort === 'info' || soort === 'opvallend'
+        ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12" y2="8"/>'
+        : soort === 'kritiek'
+          ? '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>'
+          : '<path d="M12 3 2 20h20z"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="12" y1="17" x2="12" y2="17"/>') + '</svg>';
     div.appendChild(icoon);
     var tekstVak = document.createElement('div');
     if (titel) {
@@ -11950,7 +12130,7 @@ var Afbeeldingen = (function () {
         inhoud.appendChild(wizAlert(tekst, 'info'));
         var knop = document.createElement('button');
         knop.type = 'button';
-        knop.className = 'knop knop-ghost';
+        knop.className = 'mca-btn mca-btn--outline knop knop-ghost';
         knop.textContent = 'Bekijk als trapeziumspindel';
         knop.addEventListener('click', function () {
           wizAntwoorden.type = 'trapezium';
@@ -11978,7 +12158,7 @@ var Afbeeldingen = (function () {
         if (advies.draadspindelAfgevallen) {
           var kogelKnop = document.createElement('button');
           kogelKnop.type = 'button';
-          kogelKnop.className = 'knop knop-ghost';
+          kogelKnop.className = 'mca-btn mca-btn--outline knop knop-ghost';
           kogelKnop.textContent = 'Bekijk als kogelomloopspindel';
           kogelKnop.addEventListener('click', function () {
             wizAntwoorden.type = 'kogelomloop';
@@ -11994,7 +12174,7 @@ var Afbeeldingen = (function () {
         'kleiner en stiller.', 'info'));
       var dsKnop = document.createElement('button');
       dsKnop.type = 'button';
-      dsKnop.className = 'knop knop-ghost';
+      dsKnop.className = 'mca-btn mca-btn--outline knop knop-ghost';
       dsKnop.textContent = 'Bekijk als lead screw';
       dsKnop.addEventListener('click', function () {
         wizAntwoorden.type = 'draadspindel';
@@ -12095,12 +12275,12 @@ var Afbeeldingen = (function () {
       // precisieroute, met de voorgestelde maat). Andere kaarten veranderen niet.
       if (o.viaEngineering) {
         inhoud.appendChild(wizAlert(Advies.MINIATUUR_DOORVERWIJZING, 'info'));
-        inhoud.appendChild(wizMiniatuurAdviesKnop('knop knop-offerte passend-miniatuur',
+        inhoud.appendChild(wizMiniatuurAdviesKnop('mca-btn mca-btn--primary knop knop-offerte passend-miniatuur',
           { d: o.maat.d, P: o.maat.P, moertype: o.moertype }));
       } else {
         var kies = document.createElement('button');
         kies.type = 'button';
-        kies.className = 'knop knop-offerte passend-kies';
+        kies.className = 'mca-btn mca-btn--primary knop knop-offerte passend-kies';
         kies.textContent = 'Kies deze en start de configurator';
         kies.addEventListener('click', function () { wizKiesPassendType(o.type); });
         inhoud.appendChild(kies);
@@ -12113,7 +12293,7 @@ var Afbeeldingen = (function () {
 
     var engineer = document.createElement('button');
     engineer.type = 'button';
-    engineer.className = 'knop passend-engineer';
+    engineer.className = 'mca-btn mca-btn--outline knop passend-engineer';
     engineer.textContent = 'Bespreek de keuze met een product engineer';
     engineer.addEventListener('click', function () {
       Offerte.verstuurSpindelkeuze(wizAntwoorden, opties);
@@ -12148,7 +12328,7 @@ var Afbeeldingen = (function () {
       }));
       var peKnop = document.createElement('button');
       peKnop.type = 'button';
-      peKnop.className = 'knop knop-offerte';
+      peKnop.className = 'mca-btn mca-btn--primary knop knop-offerte';
       peKnop.id = 'wizSmeringAdvies';
       peKnop.textContent = 'Vraag advies aan bij de product engineers';
       peKnop.addEventListener('click', function () {
@@ -12162,7 +12342,7 @@ var Afbeeldingen = (function () {
       peActies.className = 'wiz-nav';
       var peTerug = document.createElement('button');
       peTerug.type = 'button';
-      peTerug.className = 'knop knop-ghost';
+      peTerug.className = 'mca-btn mca-btn--outline knop knop-ghost';
       peTerug.id = 'wizSmeringPasAan';
       peTerug.textContent = 'Pas antwoorden aan';
       peTerug.addEventListener('click', function () {
@@ -12263,7 +12443,7 @@ var Afbeeldingen = (function () {
 
       var adviesKnop = document.createElement('button');
       adviesKnop.type = 'button';
-      adviesKnop.className = 'knop knop-offerte';
+      adviesKnop.className = 'mca-btn mca-btn--primary knop knop-offerte';
       adviesKnop.textContent = 'Vraag advies aan';
       adviesKnop.addEventListener('click', function () {
         Offerte.verstuurAdviesaanvraag(wizAntwoorden);
@@ -12439,7 +12619,7 @@ var Afbeeldingen = (function () {
     acties.className = 'wiz-nav';
     var pasAan = document.createElement('button');
     pasAan.type = 'button';
-    pasAan.className = 'knop knop-ghost';
+    pasAan.className = 'mca-btn mca-btn--outline knop knop-ghost';
     pasAan.textContent = 'Pas antwoorden aan';
     pasAan.addEventListener('click', function () { wizGoTo(0); });
     acties.appendChild(pasAan);
@@ -12449,7 +12629,7 @@ var Afbeeldingen = (function () {
     if (configuratorBezocht) {
       var terugConfig = document.createElement('button');
       terugConfig.type = 'button';
-      terugConfig.className = 'knop knop-ghost';
+      terugConfig.className = 'mca-btn mca-btn--outline knop knop-ghost';
       terugConfig.textContent = 'Terug naar vorige configuratie';
       terugConfig.addEventListener('click', function () { toonScherm('configurator'); });
       acties.appendChild(terugConfig);
@@ -12459,12 +12639,12 @@ var Afbeeldingen = (function () {
     // configurator blijft bereikbaar via de knop in de kopbalk
     // (btnSlaWizardOver/btnNaarVoorselectie e.d.), niet vanaf dit scherm.
     if (miniatuurAdvies) {
-      acties.appendChild(wizMiniatuurAdviesKnop('knop knop-offerte',
+      acties.appendChild(wizMiniatuurAdviesKnop('mca-btn mca-btn--primary knop knop-offerte',
         { d: cfg.d, P: cfg.P, moertype: cfg.moertype }));
     } else if (!vraagtEngineering && !toonOverzicht) {
       var start = document.createElement('button');
       start.type = 'button';
-      start.className = 'knop knop-offerte';
+      start.className = 'mca-btn mca-btn--primary knop knop-offerte';
       start.textContent = 'Start configurator →';
       start.addEventListener('click', function () { wizStartConfigurator(cfg); });
       acties.appendChild(start);
@@ -12705,7 +12885,7 @@ var Afbeeldingen = (function () {
       var opnieuw = document.createElement('button');
       opnieuw.type = 'button';
       opnieuw.id = 'wizBeginOpnieuw';
-      opnieuw.className = 'knop knop-ghost';
+      opnieuw.className = 'mca-btn mca-btn--outline knop knop-ghost';
       opnieuw.textContent = 'Begin opnieuw';
       opnieuw.addEventListener('click', wizBeginOpnieuw);
       hersteld.appendChild(opnieuw);
@@ -12794,7 +12974,7 @@ var Afbeeldingen = (function () {
       if (stap.nummer > 1) {
         var terug = document.createElement('button');
         terug.type = 'button';
-        terug.className = 'knop knop-ghost';
+        terug.className = 'mca-btn mca-btn--outline knop knop-ghost';
         terug.textContent = '← Terug';
         terug.addEventListener('click', function () { wizGoTo(wizStapIndex - 1); });
         nav.appendChild(terug);
@@ -12805,7 +12985,7 @@ var Afbeeldingen = (function () {
       var volgende = document.createElement('button');
       volgende.type = 'button';
       volgende.id = 'wizVolgende';
-      volgende.className = 'knop knop-offerte';
+      volgende.className = 'mca-btn mca-btn--primary knop knop-offerte';
       volgende.textContent = stap.nummer === stappen.length - 1 ? 'Bekijk advies →' : 'Volgende →';
       volgende.addEventListener('click', function () { wizGoTo(wizStapIndex + 1); });
       nav.appendChild(volgende);
@@ -12841,6 +13021,67 @@ var Afbeeldingen = (function () {
   wizHerstel();
   wizRenderStap();
   toonScherm('wizard');
+})();
+</script>
+
+<script id="verderknop">
+/* v1.70: zwevende knop Verder zolang er onder de vouw nog pagina staat. Kopie van verder-knop.js uit
+   het MCA ontwerpsysteem; vervang dit blok in zijn geheel als dat bestand wijzigt. */
+/* MCA Verder knop: zwevende knop onderaan in beeld, zichtbaar zolang er onder de vouw nog pagina staat.
+   Een klik schuift de pagina een scherm verder. Gelijk aan de knop in de spindelhefkast calculator.
+   Dit bestand hoort niet bij het artifact; het is een gedeeld onderdeel van de tools.
+   inbouwen.js zet het in elke tool; MCALC zet het ook in de offline kopieën die het nog niet hebben.
+   De opmaak gebruikt de tokens van het MCA ontwerpsysteem, met de waarde als reserve voor een tool
+   die de tokens niet laadt. */
+(function mcaVerderKnop() {
+  'use strict';
+  if (window.__mcaVerderKnop) return;
+  window.__mcaVerderKnop = true;
+
+  function start() {
+    var stijl = document.createElement('style');
+    stijl.setAttribute('data-mca-verder', '');
+    stijl.textContent =
+      '#mca-verder{position:fixed;left:50%;bottom:24px;z-index:900;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;' +
+      'min-height:40px;margin:0;padding:0 16px;border:0;border-radius:var(--radius-sm,4px);background:var(--linear,#be0068);color:var(--on-dark,#fff);' +
+      'font-family:var(--font-sans,Fugue,Outfit,"Trebuchet MS",sans-serif);font-size:15px;font-weight:600;line-height:1.2;cursor:pointer;' +
+      'box-shadow:var(--shadow-float,0 8px 28px rgba(6,22,56,.28));visibility:hidden}' +
+      '#mca-verder.zichtbaar{visibility:visible}' +
+      '#mca-verder:hover{background:var(--linear-hover,#9e0057)}' +
+      '#mca-verder:focus-visible{outline:3px solid var(--motion,#0c2c65);outline-offset:2px}' +
+      '#mca-verder svg{width:16px;height:16px;animation:mca-verder-stuiter 1.6s ease-in-out infinite}' +
+      '@keyframes mca-verder-stuiter{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}' +
+      '@media (prefers-reduced-motion:reduce){#mca-verder svg{animation:none}}' +
+      '@media print{#mca-verder{display:none!important}}';
+    var knop = document.createElement('button');
+    knop.type = 'button';
+    knop.id = 'mca-verder';
+    knop.tabIndex = -1;
+    knop.setAttribute('aria-label', 'Scroll naar beneden');
+    knop.innerHTML = 'Verder <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+    document.head.appendChild(stijl);
+    document.body.appendChild(knop);
+
+    function toon() {
+      // de spindelhefkast heeft een eigen Verder knop; dan blijft deze uit
+      var eigen = !!document.querySelector('.mca-sh-meer');
+      var d = document.documentElement;
+      var rest = d.scrollHeight - (window.pageYOffset + window.innerHeight);
+      var aan = !eigen && rest > 80;
+      knop.classList.toggle('zichtbaar', aan);
+      knop.tabIndex = aan ? 0 : -1;
+    }
+    knop.addEventListener('click', function () {
+      window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', toon, { passive: true });
+    window.addEventListener('resize', toon);
+    // de pagina wordt langer of korter als er uitkomsten bijkomen
+    if (window.ResizeObserver) new ResizeObserver(toon).observe(document.body);
+    else setInterval(toon, 1000);
+    toon();
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>
 
